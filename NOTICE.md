@@ -1,6 +1,6 @@
 # Notices
 
-The code in this repository is MIT licensed (`LICENSE`). The icon data is not ours, neither the sets under `sets` nor the ones the CLI downloads: each set keeps its own license, listed below from @iconify/json 2.2.554. An app that ships a set's icons must follow that set's license, including attribution where it asks for it.
+The code in this repository is MIT licensed (`LICENSE`). The icon data is not ours, neither the sets under `sets` nor the ones the CLI downloads: each set keeps its own license, listed below from @iconify/json 2.2.564. An app that ships a set's icons must follow that set's license, including attribution where it asks for it.
 
 - **Academicons** (`academicons`) by James Walsh <https://github.com/jpswalsh/academicons>: OFL-1.1 <https://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=OFL>
 - **Akar Icons** (`akar-icons`) by Arturo Wibawa <https://github.com/artcoholic/akar-icons>: MIT <https://github.com/artcoholic/akar-icons/blob/master/LICENSE>
@@ -51,8 +51,10 @@ The code in this repository is MIT licensed (`LICENSE`). The icon data is not ou
 - **Entypo+ Social** (`entypo-social`) by Daniel Bruce <https://github.com/chancancode/entypo-plus>: CC-BY-SA-4.0 <https://creativecommons.org/licenses/by-sa/4.0/>
 - **EOS Icons** (`eos-icons`) by SUSE UX/UI team <https://gitlab.com/SUSE-UIUX/eos-icons>: MIT <https://gitlab.com/SUSE-UIUX/eos-icons/-/blob/master/LICENSE>
 - **Element Plus** (`ep`) by Element Plus <https://github.com/element-plus/element-plus-icons>: MIT <https://github.com/element-plus/element-plus-icons/blob/main/packages/svg/package.json>
+- **Esoteric Icons** (`esoteric`) by Rosmaryn <https://github.com/Rosmaryn-Dev/esoteric-icons>: CC-BY-4.0 <https://creativecommons.org/licenses/by/4.0/>
 - **Elegant** (`et`) by Kenny Sing <https://github.com/pprince/etlinefont-bower>: GPL-3.0-or-later <https://www.gnu.org/licenses/gpl.html>
 - **Eva Icons** (`eva`) by Akveo <https://github.com/akveo/eva-icons/>: MIT <https://github.com/akveo/eva-icons/blob/master/LICENSE.txt>
+- **EVicons** (`evicons`) by Landolsi Digital <https://github.com/evicons/evicons>: MIT <https://github.com/evicons/evicons/blob/main/LICENSE>
 - **Framework7 Icons** (`f7`) by Vladimir Kharlampidi <https://github.com/framework7io/framework7-icons>: MIT <https://github.com/framework7io/framework7-icons/blob/master/LICENSE>
 - **Font Awesome 4** (`fa`) by Dave Gandy <https://github.com/FortAwesome/Font-Awesome/tree/fa-4>: OFL-1.1 <https://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=OFL>
 - **Font Awesome 5 Brands** (`fa-brands`) by Dave Gandy <https://github.com/FortAwesome/Font-Awesome>: CC-BY-4.0 <https://creativecommons.org/licenses/by/4.0/>
@@ -109,6 +111,7 @@ The code in this repository is MIT licensed (`LICENSE`). The icon data is not ou
 - **IconPark Solid** (`icon-park-solid`) by ByteDance <https://github.com/bytedance/IconPark>: Apache-2.0 <https://github.com/bytedance/IconPark/blob/master/LICENSE>
 - **IconPark TwoTone** (`icon-park-twotone`) by ByteDance <https://github.com/bytedance/IconPark>: Apache-2.0 <https://github.com/bytedance/IconPark/blob/master/LICENSE>
 - **IconaMoon** (`iconamoon`) by Dariush Habibpour <https://github.com/dariushhpg1/IconaMoon>: CC-BY-4.0 <https://creativecommons.org/licenses/by/4.0/>
+- **Iconaut** (`iconaut`) by Iconaut <https://github.com/iconaut-design/icons>: MIT <https://github.com/iconaut-design/icons/blob/main/LICENSE>
 - **Iconito Food** (`iconito`) by Iconito <https://github.com/iconi-to/free-food>: MIT <https://github.com/iconi-to/free-food/blob/main/LICENSE>
 - **IconMind** (`iconmind`) by IconMind <https://github.com/Iconmind/iconmind>: MIT <https://github.com/Iconmind/iconmind/blob/main/LICENSE>
 - **Iconoir** (`iconoir`) by Luca Burgio <https://github.com/iconoir-icons/iconoir>: MIT <https://github.com/iconoir-icons/iconoir/blob/main/LICENSE>
@@ -120,6 +123,9 @@ The code in this repository is MIT licensed (`LICENSE`). The icon data is not ou
 - **Jam Icons** (`jam`) by Michael Amprimo <https://github.com/michaelampr>: MIT <https://github.com/cyberalien/jam-backup/blob/main/LICENSE>
 - **Kubernetes Icons** (`k8s`) by The Kubernetes Authors <https://kubernetes.io>: Apache-2.0 <https://www.apache.org/licenses/LICENSE-2.0>
 - **Keyline Icons** (`keyline-icons`) by Keyline Icons <https://github.com/keyline-icons/keyline-icons>: MIT <https://github.com/keyline-icons/keyline-icons/blob/main/LICENSE>
+- **Kineticons** (`kineticons`) by Waseem Anjum <https://github.com/fabwaseem/kineticons>: MIT <https://github.com/fabwaseem/kineticons/blob/main/LICENSE>
+- **Kubai Two-tone** (`kubai-duotone`) by Kubai087 <https://github.com/kubai087/kubai-icons>: MIT <https://github.com/kubai087/kubai-icons/blob/master/LICENSE-ICONS>
+- **Kubai Line** (`kubai-line`) by Kubai087 <https://github.com/kubai087/kubai-icons>: MIT <https://github.com/kubai087/kubai-icons/blob/master/LICENSE-ICONS>
 - **Line Awesome** (`la`) by Icons8 <https://github.com/icons8/line-awesome>: Apache-2.0 <https://www.apache.org/licenses/LICENSE-2.0>
 - **Lets Icons** (`lets-icons`) by Leonid Tsvetkov <https://www.figma.com/community/file/886554014393250663>: CC-BY-4.0 <https://creativecommons.org/licenses/by/4.0/>
 - **Material Line Icons** (`line-md`) by Vjacheslav Trushkin <https://github.com/cyberalien/line-md>: MIT <https://github.com/cyberalien/line-md/blob/main/license.txt>
@@ -151,6 +157,8 @@ The code in this repository is MIT licensed (`LICENSE`). The icon data is not ou
 - **Nonicons** (`nonicons`) by yamatsum <https://github.com/yamatsum/nonicons>: MIT <https://github.com/yamatsum/nonicons/blob/master/LICENSE>
 - **Noto Emoji** (`noto`) by Google Inc <https://github.com/googlefonts/noto-emoji>: Apache-2.0 <https://github.com/googlefonts/noto-emoji/blob/main/svg/LICENSE>
 - **Noto Emoji (v1)** (`noto-v1`) by Google Inc <https://github.com/googlefonts/noto-emoji>: Apache-2.0 <https://github.com/googlefonts/noto-emoji/blob/main/svg/LICENSE>
+- **NoviAir** (`noviair`) by Novissium <https://github.com/Novissium/NoviAir>: CC-BY-4.0 <https://creativecommons.org/licenses/by/4.0/>
+- **NoviAir Light** (`noviair-light`) by Novissium <https://github.com/Novissium/NoviAir>: CC-BY-4.0 <https://creativecommons.org/licenses/by/4.0/>
 - **NRK Core Icons** (`nrk`) by Norsk rikskringkasting <https://github.com/nrkno/core-icons>: CC-BY-4.0 <https://creativecommons.org/licenses/by/4.0/>
 - **Octicons** (`octicon`) by GitHub <https://github.com/primer/octicons/>: MIT <https://github.com/primer/octicons/blob/main/LICENSE>
 - **Open Iconic** (`oi`) by Iconic <https://github.com/iconic/open-iconic>: MIT <https://github.com/iconic/open-iconic/blob/master/ICON-LICENSE>
@@ -169,6 +177,7 @@ The code in this repository is MIT licensed (`LICENSE`). The icon data is not ou
 - **Pixelarticons** (`pixelarticons`) by Gerrit Halfmann <https://github.com/halfmage/pixelarticons>: MIT <https://github.com/halfmage/pixelarticons/blob/master/LICENSE>
 - **Prime Icons** (`prime`) by PrimeTek <https://github.com/primefaces/primeicons>: MIT <https://github.com/primefaces/primeicons/blob/master/LICENSE>
 - **ProIcons** (`proicons`) by ProCode <https://github.com/ProCode-Software/proicons>: MIT <https://github.com/ProCode-Software/proicons/blob/main/LICENSE>
+- **Pullo Icons** (`pullo`) by Andrej Rus <https://github.com/pullo-si/pullo-icons>: MIT <https://github.com/pullo-si/pullo-icons/blob/main/LICENSE>
 - **Qlementine Icons** (`qlementine-icons`) by Olivier Cléro <https://github.com/oclero/qlementine-icons>: MIT <https://github.com/oclero/qlementine-icons/blob/master/LICENSE>
 - **Quill Icons** (`quill`) by Casper Lourens <https://www.figma.com/community/file/1034432054377533052/Quill-Iconset>: MIT <https://github.com/yourtempo/tempo-quill-icons/blob/main/LICENSE>
 - **Radix Icons** (`radix-icons`) by WorkOS <https://github.com/radix-ui/icons>: MIT <https://github.com/radix-ui/icons/blob/master/LICENSE>
@@ -226,6 +235,9 @@ The code in this repository is MIT licensed (`LICENSE`). The icon data is not ou
 - **Unicons Solid** (`uis`) by Iconscout <https://github.com/Iconscout/unicons>: Apache-2.0 <https://github.com/Iconscout/unicons/blob/master/LICENSE>
 - **Unicons Thin Line** (`uit`) by Iconscout <https://github.com/Iconscout/unicons>: Apache-2.0 <https://github.com/Iconscout/unicons/blob/master/LICENSE>
 - **uiw icons** (`uiw`) by liwen0526 <https://github.com/uiwjs/icons>: MIT <https://github.com/uiwjs/icons/blob/master/LICENSE>
+- **UIX Icons Regular** (`uix`) by MD Rakib Shekh <https://github.com/mdrakibshekh/uix-icons>: MIT <https://github.com/mdrakibshekh/uix-icons/blob/main/LICENSE>
+- **UIX Icons Sharp** (`uix-sharp`) by MD Rakib Shekh <https://github.com/mdrakibshekh/uix-icons>: MIT <https://github.com/mdrakibshekh/uix-icons/blob/main/LICENSE>
+- **UIX Icons Solid** (`uix-solid`) by MD Rakib Shekh <https://github.com/mdrakibshekh/uix-icons>: MIT <https://github.com/mdrakibshekh/uix-icons/blob/main/LICENSE>
 - **UnJS Logos** (`unjs`) by UnJS <https://github.com/unjs>: Apache-2.0
 - **Vaadin Icons** (`vaadin`) by Vaadin <https://github.com/vaadin/web-components>: Apache-2.0
 - **Vadivam** (`vadivam`) by Praveen Juge <https://github.com/praveenjuge/vadivam>: MIT <https://github.com/praveenjuge/vadivam/blob/main/LICENSE>
@@ -261,4 +273,5 @@ The code in this repository is MIT licensed (`LICENSE`). The icon data is not ou
 - **with icons Valentine** (`withicons-valentine`) by Evergrow <https://github.com/withevergrow/withicons>: MIT <https://github.com/withevergrow/withicons/blob/main/LICENSE>
 - **WordPress Icons** (`wordpress`) by The WordPress Contributors <https://github.com/WordPress/gutenberg/tree/HEAD/packages/icons>: GPL-2.0-or-later <https://github.com/WordPress/gutenberg/blob/HEAD/LICENSE.md#gnu-general-public-license-version-2>
 - **Icons8 Windows 8 Icons** (`wpf`) by Icons8 <https://github.com/icons8/WPF-UI-Framework>: MIT
+- **Xero Emoji** (`xero-emoji`) by Max Infeld <https://github.com/maximusmaximus/xeroemoji>: CC-BY-4.0 <https://github.com/maximusmaximus/xeroemoji/blob/main/LICENSE>
 - **Zondicons** (`zondicons`) by Steve Schoger <https://github.com/dukestreetstudio/zondicons>: MIT <https://github.com/dukestreetstudio/zondicons/blob/master/LICENSE>
