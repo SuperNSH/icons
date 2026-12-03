@@ -1,7 +1,6 @@
 [package]
 name = "supernsh-icons"
 description = "Icons for Native Shell (NSH) apps, in Rust and TSX: one Icon component, icon-font glyphs, and a crate per Iconify set"
-# Not inherited: `nsh add --path` reads the version here.
 version = "0.2.0"
 edition = "2024"
 license = "MIT"
@@ -30,7 +29,6 @@ nsh-core = "0.8.0"
 name = "supernsh_icons"
 
 [dependencies]
-# Icons are SVG: without the feature the native backends draw nothing for them.
 nsh-core = { workspace = true, features = ["svg"] }
 
 [dev-dependencies]

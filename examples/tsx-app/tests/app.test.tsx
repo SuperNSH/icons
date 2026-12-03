@@ -10,7 +10,6 @@ test("each form mounts, with its label and its size", async () => {
   await app.waitFor("label:Star glyph");
   const search = app.layout("id:inherits");
   expect([search?.width, search?.height]).toEqual([48, 48]);
-  // Twice as wide as tall, from its view box.
   const wide = app.layout("id:wide");
   expect([wide?.width, wide?.height]).toEqual([40, 20]);
 });

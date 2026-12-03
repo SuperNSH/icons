@@ -1,7 +1,3 @@
-// The export studio: an in-app overlay where the composed preview stands
-// beside the controls that change it, above the download they run. Ordinary
-// views, not a `Dialog`: the web runtime paints a dialog's own layer late,
-// which flashes the card's content over the app with no card behind it.
 import { Image, Scroll, Text, View, computed, windowSize, type JSX } from "nsh";
 import { Input } from "nsh/base";
 import { Icon, type IconData } from "supernsh-icons";
@@ -43,7 +39,6 @@ import { License } from "./ui/license";
 import { Segmented } from "./ui/segmented";
 import { SliderField } from "./ui/slider";
 
-/** From here the preview stands beside the controls instead of above them. */
 const twoPane = computed(() => windowSize().width >= 760);
 
 function Field(props: { label: string; children: JSX.Element }) {
@@ -55,7 +50,6 @@ function Field(props: { label: string; children: JSX.Element }) {
   );
 }
 
-/** One gradient end: its swatch and which end it is. */
 function Stop(props: { testID: string; label: string; end: string; color: string; onPick: (hex: string) => void }) {
   return (
     <View class="flex-row items-center gap-2">
@@ -235,8 +229,7 @@ export function Studio() {
               onPress={closeStudio}
               class="absolute inset-0 bg-scrim/50"
             />
-            {/* The card swallows presses, so taps on its quiet spots stay off the backdrop. In one
-             * column its body is a scroll view, which gives the card no height of its own. */}
+            {}
             <View
               testID="studio"
               onPress={() => {}}
@@ -298,8 +291,6 @@ export function Studio() {
   );
 }
 
-/** The file itself, with what it becomes. With no background of its own it
- * lies on the canvas its ink was chosen for, so the glyph stays in sight. */
 function Preview(props: { icon: IconData; extent: number; open: boolean }) {
   return (
     <View class={`items-center justify-center rounded-xl border p-4 ${props.open ? previewFrame() : "border-border bg-card"}`}>

@@ -1,6 +1,3 @@
-//! A Rust UI drawn with the icon crates: `icon` as an element, and the `Icon`
-//! component TSX apps use too.
-
 use nsh_base::theme;
 use nsh_core::element::desktop::window;
 use nsh_core::prelude::*;
@@ -8,13 +5,11 @@ use supernsh_icons::{icon, ui};
 use supernsh_icons_logos as logos;
 use supernsh_icons_lucide as lucide;
 
-/// The app's UI set.
 #[native_module("rust-app/native")]
 fn native(registry: &mut Registry) {
     registry.register::<App>();
 }
 
-/// The app's root component.
 #[component]
 pub fn App() -> impl IntoElement {
     let liked = signal(false);

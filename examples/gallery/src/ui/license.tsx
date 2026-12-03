@@ -1,4 +1,3 @@
-// A set's license, and the mark that it asks for more than most.
 import { Text, View } from "nsh";
 import { Icon } from "supernsh-icons";
 import { lucideTriangleAlert } from "supernsh-icons-lucide";

@@ -1,5 +1,3 @@
-// Where a set's Iconify JSON comes from: the repo's set crates when the CLI
-// runs from a checkout, else the set's own npm package, cached.
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
@@ -14,11 +12,9 @@ const dataDir = join(root, "data");
 
 export interface Loaded {
   set: IconifySet;
-  /** Where it came from, written into generated files. */
   source: string;
 }
 
-/** One entry of the bundled `manifest.json`, as `tools/fetch-data.ts` writes it. */
 export interface ManifestEntry {
   prefix: string;
   name: string;
@@ -28,14 +24,11 @@ export interface ManifestEntry {
   author: string;
   multicolor: boolean;
   category: string;
-  /** The license asks for attribution, or limits commercial use. */
   restrictive: boolean;
   bundled: boolean;
-  /** A bundled set's own samples. */
   samples?: string[];
 }
 
-/** The pinned `@iconify/json` version and its manifest; nothing outside a checkout. */
 export async function bundledManifest(): Promise<{ version: string; entries: ManifestEntry[] }> {
   const version = (await readFile(join(dataDir, "VERSION"), "utf8")).trim();
   const entries: ManifestEntry[] = JSON.parse(await readFile(join(dataDir, "manifest.json"), "utf8"));
@@ -56,24 +49,20 @@ function cacheDir(): string {
   return join(process.env.XDG_CACHE_HOME ?? join(homedir(), ".cache"), "supernsh-icons");
 }
 
-/** One line of a set crate's `tsx/index.ts`. */
 interface Export {
   ident: string;
   icon: { name: string; body: string; viewBox: [number, number, number, number] };
 }
 
-/** The icons a set crate's `tsx/index.ts` exports, in its order. */
 export function exportsIn(text: string): Export[] {
   return [...text.matchAll(/^export const (\w+): IconData = (\{.*\});$/gm)].map((match) => ({ ident: match[1], icon: JSON.parse(match[2]) }));
 }
 
-/** A bundled set's exports whose names are not `tsName`'s, by icon name. */
 export async function renamedExports(prefix: string): Promise<Record<string, string>> {
   const exports = exportsIn(await readFile(join(root, "sets", prefix, "tsx/index.ts"), "utf8"));
   return Object.fromEntries(exports.filter((e) => e.ident !== tsName(prefix, e.icon.name)).map((e) => [e.icon.name, e.ident]));
 }
 
-/** A set read back from its crate's `tsx/index.ts`, its aliases already icons of their own. */
 function bundledSet(entry: ManifestEntry, text: string): IconifySet {
   const icons: IconifySet["icons"] = {};
   for (const { icon } of exportsIn(text)) {
@@ -87,7 +76,6 @@ function bundledSet(entry: ManifestEntry, text: string): IconifySet {
   };
 }
 
-/** The set with this prefix, from its crate or npm. */
 export async function loadSet(prefix: string, fetcher: Fetcher = fetchBytes): Promise<Loaded> {
   if (!/^[a-z0-9-]+$/.test(prefix)) throw new Error(`\`${prefix}\` is not an Iconify prefix`);
   const module = join(root, "sets", prefix, "tsx/index.ts");
@@ -109,7 +97,6 @@ export async function loadSet(prefix: string, fetcher: Fetcher = fetchBytes): Pr
   return { set: JSON.parse(new TextDecoder().decode(json)), source: `@iconify-json/${prefix} ${version}` };
 }
 
-/** Every Iconify set: the bundled manifest, else Iconify's own list. */
 export async function listSets(fetcher: Fetcher = fetchBytes): Promise<ManifestEntry[]> {
   const manifest = join(dataDir, "manifest.json");
   if (existsSync(manifest)) return JSON.parse(await readFile(manifest, "utf8"));

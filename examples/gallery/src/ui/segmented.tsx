@@ -1,17 +1,13 @@
-// A segmented control: nsh/base's tab list with a pill that slides to the
-// chosen segment, for the choices of the toolbar and the studio.
 import { Text, type JSX } from "nsh";
 import { Tab, Tabs } from "nsh/base";
 import { TOUCH } from "./theme";
 
 export function Segmented<T extends string>(props: {
-  /** What screen readers call the group. */
   label: string;
   value: T;
   onChange: (id: T) => void;
   options: Array<{ id: T; label: string; accessibilityLabel?: string; icon?: JSX.Element }>;
   class?: string;
-  /** Each segment's id follows it: `size-custom`. */
   testID?: string;
 }) {
   return (

@@ -1,8 +1,5 @@
-// A small reader for npm's tarballs (POSIX ustar with GNU long names), so
-// the CLI and the data fetcher need no tar dependency.
 import { gunzipSync } from "node:zlib";
 
-/** Every regular file of a `.tgz`, by path. */
 export function untgz(bytes: Uint8Array): Map<string, Uint8Array> {
   const buf = gunzipSync(bytes);
   const files = new Map<string, Uint8Array>();

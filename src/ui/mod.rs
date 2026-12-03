@@ -1,5 +1,3 @@
-//! The components, each written once for Rust and TSX.
-
 mod glyph;
 mod icon;
 

@@ -1,4 +1,3 @@
-// Only with --target: headless draws nothing. CI keeps the picture.
 import { open, test } from "nsh/test";
 
 test("the icons are drawn", async () => {

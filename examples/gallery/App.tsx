@@ -1,6 +1,3 @@
-// The icon explorer: every bundled set's icons, searchable, with variant
-// filters, sibling variants, and the snippets an app pastes. The data is
-// `supernsh-icons gallery`'s: src/demo-index.ts for names, src/data/ for bodies.
 import { effect, keymap, List, mount, platform, Scroll, Text, View, WebView, token, type InputRef, type ListRef } from "nsh";
 import { Button as Pressable, ColorSwatch, Input, Popover, Slider } from "nsh/base";
 import { Glyph, Icon, type IconData } from "supernsh-icons";
@@ -87,12 +84,8 @@ import { sliderIndicator, sliderRange, sliderThumb, sliderTrack } from "./src/ui
 import { popup, TOUCH } from "./src/ui/theme";
 import { Toaster } from "./src/ui/toast";
 
-/** A pointer drives the app: the search field keeps room for a shortcut hint. */
 const DESKTOP = platform.desktop;
 
-/** The page real downloads run in: TSX reaches no DOM, so the `<a download>`
- * a file save needs — and the canvas a PNG rasterizes on — live in a web
- * view, whose sandbox allows downloads and keeps scripts off the app. */
 const DOWNLOADER = `<!doctype html><html><head><meta charset="utf-8"></head><body><script>
 function save(blob, name) {
   const url = URL.createObjectURL(blob);
@@ -119,8 +112,6 @@ addEventListener("message", (event) => {
     canvas.width = job.width;
     canvas.height = job.height;
     const context = canvas.getContext("2d");
-    // JPEG has no alpha: job.base fills the canvas first, so transparent
-    // corners and a backgroundless SVG land on that color, not on black.
     if (job.base) {
       context.fillStyle = job.base;
       context.fillRect(0, 0, job.width, job.height);
@@ -137,18 +128,14 @@ addEventListener("message", (event) => {
 </script></body></html>`;
 
 let searchRef: InputRef | null = null;
-/** The sidebar's list of sets, so the one just entered can be brought into view. */
 let setList: ListRef | null = null;
 
-/** A sidebar row: quiet until hovered, tinted while it is the current set. */
 function navRow(selected: boolean) {
   return `flex-row items-center gap-3 rounded-(--radius) px-2 py-1.5 ${selected ? "bg-primary/10 font-medium text-primary" : "hover:bg-sidebar-accent active:bg-sidebar-accent"}`;
 }
 
-/** The frame a control gets when the keyboard's focus is on it. */
 const focus = "focus-visible:ring-2 focus-visible:ring-ring";
 
-/** A set's first samples, two by two: how one row is told from its neighbors. */
 function Thumbnail(props: { meta: DemoSet }) {
   return (
     <View class="size-9 shrink-0 flex-row flex-wrap items-center justify-center gap-1 overflow-hidden rounded-md bg-background p-0.5">
@@ -160,7 +147,6 @@ function Thumbnail(props: { meta: DemoSet }) {
 }
 
 function Sidebar() {
-  // A set picked in the sidebar is in view already; one picked on the home grid need not be.
   let wasInSet = false;
   effect(() => {
     const meta = currentSet();
@@ -194,12 +180,11 @@ function Sidebar() {
   );
 }
 
-/** On a narrow window the sidebar is a sheet over the stage. */
 function SidebarSheet() {
   return (
     <View class="absolute inset-0 z-40 flex-row pt-[env(safe-area-inset-top)]">
       <View testID="sets-backdrop" role="button" accessibilityLabel="Close the sets panel" onPress={closeSidebar} class="absolute inset-0 bg-scrim/50" />
-      {/* The panel swallows presses, so taps on its quiet spots stay off the backdrop. */}
+      {}
       <View class="relative h-full w-64 flex-row bg-sidebar shadow-2xl" onPress={() => {}}>
         <Sidebar />
       </View>
@@ -207,7 +192,6 @@ function SidebarSheet() {
   );
 }
 
-/** The raw SVG and the install commands, each one press from the clipboard. */
 function CopyRow(props: { icon: IconData }) {
   return (
     <View class="flex-row flex-wrap gap-2">
@@ -223,7 +207,6 @@ function CopyRow(props: { icon: IconData }) {
   );
 }
 
-/** The search over every icon name, with the shortcut that brings it back. */
 function SearchField(props: { floor: boolean }) {
   return (
     <View class={`${props.floor ? "min-w-56" : "min-w-0"} flex-1 flex-row items-center gap-2 rounded-(--radius) border border-input bg-card pe-1 ps-3 ${TOUCH ? "min-h-10" : "min-h-8"} focus-within:border-primary focus-within:ring-2 focus-within:ring-ring/30`}>
@@ -249,7 +232,6 @@ function SearchField(props: { floor: boolean }) {
   );
 }
 
-/** Size, tint and canvas: after the search where the window is wide, else a row of their own. */
 function Controls(props: { own: boolean }) {
   return (
     <View class={`flex-row items-center gap-2${props.own ? " min-w-0 flex-1" : ""}`}>
@@ -284,7 +266,7 @@ function Controls(props: { own: boolean }) {
             accessibilityLabel="Tint"
             class={`flex-row items-center gap-1.5 rounded-(--radius) border border-border bg-card px-3 ${TOUCH ? "min-h-10 py-2 text-sm" : "min-h-8 py-1 text-xs"} font-medium text-foreground hover:bg-muted active:bg-muted ${focus}`}
           >
-            {/* The ink sits in a ring: a light one would vanish into the button. */}
+            {}
             <View class="size-4 items-center justify-center rounded-full border border-border">
               <View class="size-2.5 rounded-full" style={{ backgroundColor: ink() }} />
             </View>
@@ -299,7 +281,7 @@ function Controls(props: { own: boolean }) {
         <View class="gap-3">
           <View class="flex-row items-center gap-2">
             <Pressable testID="color-auto" onPress={() => setTint(null)} accessibilityLabel="Automatic tint" class={tintPicked() === null ? swatchSelected : swatch}>
-              {/* Half filled: the tint follows whatever the icon is drawn on. */}
+              {}
               <View class="size-4 overflow-hidden rounded-full border border-border">
                 <View class="absolute inset-y-0 end-0 w-1/2 bg-foreground" />
               </View>
@@ -368,7 +350,6 @@ function Toolbar() {
   );
 }
 
-/** The page's title and what it holds, above the set cards. */
 function HomeHeader() {
   return (
     <View class="flex-row items-baseline justify-between gap-3">
@@ -380,7 +361,6 @@ function HomeHeader() {
   );
 }
 
-/** The font form of the same icons, for the app that wants one file. */
 function FontCard() {
   return (
     <View class="flex-row items-center gap-4 rounded-xl border border-border bg-card p-3">
@@ -440,7 +420,6 @@ function Home() {
   );
 }
 
-/** Global search: each set with matches, and names to jump straight to an icon. */
 function GlobalHits() {
   return (
     <List testID="hits" each={setHits()} keyExtractor={(hit) => hit.meta.prefix} estimatedItemSize={98} contentClass="gap-2 p-3" class="flex-1">
@@ -475,7 +454,6 @@ function GlobalHits() {
   );
 }
 
-/** Nothing to show: say why, and the way back. */
 function EmptyState(props: { title: string }) {
   return (
     <View class="flex-1 items-center justify-center gap-3 p-8">
@@ -487,7 +465,6 @@ function EmptyState(props: { title: string }) {
   );
 }
 
-/** No set picked: the set cards, or what the search found across all of them. */
 function Browse() {
   return (
     <If when={hasQuery()} else={<Home />}>
@@ -591,12 +568,10 @@ function DetailEmpty() {
   );
 }
 
-/** What a variant adds to its base name; `base` when it is the base itself. */
 function variantLabel(name: string) {
   return name.slice(baseName(name).length).replace(/^-/, "") || "base";
 }
 
-/** One of an icon's variants: the suffix it adds, under its shape. */
 function Variant(props: { meta: DemoSet; icon: IconData; current: boolean; label: string }) {
   return (
     <Pressable
@@ -611,7 +586,6 @@ function Variant(props: { meta: DemoSet; icon: IconData; current: boolean; label
   );
 }
 
-/** The icon the grid or a search result picked: its preview, its code, its variants. */
 function Detail(props: { onClose?: () => void }) {
   return (
     <View class="min-h-0 flex-1 flex-col">
@@ -670,7 +644,6 @@ function Detail(props: { onClose?: () => void }) {
   );
 }
 
-/** Below 1200 points wide the detail pane is a sheet over the stage. */
 function DetailSheet() {
   return (
     <If when={activeIcon()}>

@@ -1,5 +1,3 @@
-//! The screen's icons, and the one that follows a signal.
-
 use std::time::{Duration, SystemTime};
 
 use nsh_engine::{Clock, EngineConfig, Root};

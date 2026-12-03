@@ -1,4 +1,3 @@
-// A filter chip: one of a wrapping row of choices, where any one can be on.
 import { Text } from "nsh";
 import { Button } from "nsh/base";
 import { TOUCH } from "./theme";

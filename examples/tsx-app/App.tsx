@@ -4,7 +4,6 @@ import { circleFlagsJp } from "supernsh-icons-circle-flags";
 import { logosRust } from "supernsh-icons-logos";
 import { lucideHeart, lucideSearch, lucideStar } from "supernsh-icons-lucide";
 
-/** Twice as wide as tall: its width follows its view box. */
 const wide: IconData = {
   set: "made-up",
   name: "wide",
@@ -13,7 +12,6 @@ const wide: IconData = {
   multicolor: false,
 };
 
-/** An icon in each form, read back by tests/app.test.tsx. */
 function App() {
   const liked = signal(false);
   return (

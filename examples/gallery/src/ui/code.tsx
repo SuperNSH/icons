@@ -1,4 +1,3 @@
-// A snippet an app pastes: its name, the button that copies it, and the code.
 import { Text, View } from "nsh";
 import { Icon } from "supernsh-icons";
 import { lucideCheck, lucideCopy } from "supernsh-icons-lucide";

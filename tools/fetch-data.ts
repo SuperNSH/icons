@@ -1,6 +1,3 @@
-// Downloads the pinned @iconify/json release and writes what the repo commits from it: a crate per
-// bundled set, the manifest of every set, docs/sets.md, NOTICE.md and the crate list of the publish script.
-// Usage: bun tools/fetch-data.ts [version]
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { exportsIn } from "../cli/sources.ts";
@@ -14,7 +11,6 @@ const dataDir = join(root, "data");
 const setsDir = join(root, "sets");
 const pinFile = join(dataDir, "VERSION");
 
-// Copyleft and non-commercial licenses: using one of these sets puts its terms on the app, so the docs flag them.
 export const RESTRICTIVE = /^(GPL|LGPL|AGPL|CC-BY-SA|CC-BY-NC|CC-BY-NC-SA|MPL)/;
 
 interface Collection {
@@ -108,7 +104,6 @@ async function writeCrate(entry: ManifestEntry, set: IconifySet, version: string
   await writeFile(join(dir, "tsx/index.ts"), tsModule(entry, icons, tsNames(entry.prefix, icons, before)));
 }
 
-/** The crates in dependency order, which the publish and release scripts read. */
 async function writePublishList() {
   const path = join(root, "scripts/publish-crates.sh");
   const text = await readFile(path, "utf8");

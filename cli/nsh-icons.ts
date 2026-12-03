@@ -1,6 +1,4 @@
 #!/usr/bin/env node
-// supernsh-icons: puts icons from any Iconify set into an NSH app, as SVG data
-// (TS or Rust) or as an icon font. Runs on Node 24 (type stripping) or Bun.
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, relative, resolve } from "node:path";
@@ -27,7 +25,6 @@ const USAGE = `supernsh-icons: icons from every Iconify set, for NSH apps
 
 Ids are Iconify's: lucide:heart, ph:star-fill, mdi:home. Browse them at https://icon-sets.iconify.design.`;
 
-/** Loads each set once and resolves the ids in it. */
 async function pickAll(ids: string[]): Promise<Picked[]> {
   const bySet = new Map<string, string[]>();
   for (const id of new Set(ids)) {
@@ -47,7 +44,6 @@ async function write(path: string, data: string | Uint8Array) {
   await writeFile(path, data);
 }
 
-/** `./x` style, as an import needs. */
 function importPath(from: string, to: string): string {
   const path = relative(dirname(from), to).split("\\").join("/");
   return path.startsWith(".") ? path : `./${path}`;
@@ -121,14 +117,11 @@ export async function main(argv: string[]): Promise<number> {
       }
       await write(resolve(out, "src/data/index.ts"), dataIndex(demo.map((set) => set.entry.prefix)));
       await write(resolve(out, "src/demo-index.ts"), demoIndex(demo, version));
-      // The demo builds run this with --data-only: the font artifacts are
-      // committed, and data alone needs no font libraries installed.
       if (values["data-only"]) return 0;
       const fontOut = resolve(out, "assets/icons.ttf");
       const map = resolve(out, "src/icon-font.ts");
       const icons = await pickAll(DEMO_FONT_IDS);
       await write(fontOut, await buildFont(icons, values.family!));
-      // The demo is a TSX app, so its glyph map is always TS.
       await write(map, glyphModule(icons, values.family!, importPath(map, fontOut), "ts"));
       console.log(`${relative(process.cwd(), out)}: ${demo.length} sets, ${demo.reduce((total, set) => total + set.names.length, 0)} icons, ${icons.length} glyphs`);
       return 0;

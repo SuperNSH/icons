@@ -1,13 +1,8 @@
-// Iconify JSON to resolved icons, with Iconify's own alias and transform steps.
-
-/** Alias chains deeper than this are treated as a loop. */
 const MAX_ALIAS_DEPTH = 36;
 
-/** One icon, ready to draw. */
 export interface Resolved {
   name: string;
   body: string;
-  /** `[left, top, width, height]`. */
   viewBox: [number, number, number, number];
 }
 
@@ -35,7 +30,6 @@ export interface IconifySet {
   height?: number;
 }
 
-/** Every icon and alias that is not hidden, sorted by name. */
 export function resolveAll(set: IconifySet): Resolved[] {
   const out: Resolved[] = [];
   for (const [name, icon] of Object.entries(set.icons)) {
@@ -48,7 +42,6 @@ export function resolveAll(set: IconifySet): Resolved[] {
   return out.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
 }
 
-/** One icon or alias by name; `undefined` when the set has no such name or hides it. */
 export function resolveName(set: IconifySet, name: string): Resolved | undefined {
   const icon = set.icons[name];
   if (icon) return icon.hidden ? undefined : resolve(set, name, icon, []);
@@ -84,7 +77,6 @@ function resolve(set: IconifySet, name: string, icon: Layer, chain: Layer[]): Re
   return { name, ...applyTransform(icon.body ?? "", box, rotate, hFlip, vFlip) };
 }
 
-/** Iconify's `iconToSVG` transform step. */
 function applyTransform(
   body: string,
   [left, top, width, height]: [number, number, number, number],
@@ -128,25 +120,21 @@ function applyTransform(
   };
 }
 
-/** A number as SVG writes it, `-0` as `0`. */
 export function fmt(value: number): string {
   return Object.is(value, -0) ? "0" : String(value);
 }
 
-/** `arrow-left` in set `fa7-solid` as a TS export: `fa7SolidArrowLeft`. */
 export function tsName(prefix: string, name: string): string {
   const words = `${prefix}-${name}`.split(/[^a-zA-Z0-9]+/).filter(Boolean);
   const camel = words.map((w, i) => (i === 0 ? w.toLowerCase() : w[0].toUpperCase() + w.slice(1).toLowerCase())).join("");
   return /^[0-9]/.test(camel) ? `i${camel}` : camel;
 }
 
-/** `arrow-left` as a Rust constant of its set's crate: `ARROW_LEFT`, and `1k` as `I_1K`. */
 export function rustConst(name: string): string {
   const ident = name.replace(/[^a-zA-Z0-9]/g, "_").toUpperCase();
   return ident === "" || /^[0-9]/.test(ident) ? `I_${ident}` : ident;
 }
 
-/** `arrow-left` in set `fa7-solid` as a Rust constant of a file the CLI wrote: `FA7_SOLID_ARROW_LEFT`. */
 export function rustName(prefix: string, name: string): string {
   const ident = `${prefix}-${name}`.replace(/[^a-zA-Z0-9]/g, "_").toUpperCase();
   return /^[0-9]/.test(ident) ? `I_${ident}` : ident;

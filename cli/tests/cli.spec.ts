@@ -1,6 +1,3 @@
-// The CLI's pieces under Bun's test runner: the resolver against its fixture,
-// the generated modules and set crates, the font, and both data sources with
-// no network.
 import { describe, expect, test } from "bun:test";
 import { mkdtemp, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -73,7 +70,6 @@ describe("set crates", () => {
   test("a clashing name is spelled out, and a name once exported keeps its export", () => {
     const first = tsNames("fixture", [icon("a-1"), icon("a1")], new Map());
     expect(first).toEqual(new Map([["a-1", "fixtureA1"], ["a1", "fixture_a1"]]));
-    // `a1` was alone before `a-1` came: it keeps the short export.
     const pinned = tsNames("fixture", [icon("a-1"), icon("a1")], new Map([["a1", "fixtureA1"]]));
     expect(pinned).toEqual(new Map([["a1", "fixtureA1"], ["a-1", "fixture_a_1"]]));
   });
@@ -97,7 +93,6 @@ describe("fonts", () => {
     const set = await fixtureSet();
     const icons = [pick(set, "wide", "test"), pick(set, "1k", "test")];
     const ttf = await buildFont(icons, "Test");
-    // TrueType's version tag, 0x00010000.
     expect([...ttf.slice(0, 4)]).toEqual([0, 1, 0, 0]);
     const map = glyphModule(icons, "Test", "../assets/icons.ttf", "ts");
     expect(map).toContain('import family from "../assets/icons.ttf";');
@@ -107,7 +102,6 @@ describe("fonts", () => {
   });
 });
 
-/** A one-file npm tarball, as the registry serves one. */
 function tgz(path: string, body: string): Uint8Array {
   const data = new TextEncoder().encode(body);
   const header = new Uint8Array(512);
@@ -135,7 +129,6 @@ describe("sources", () => {
     expect(source).toStartWith("@iconify/json ");
     expect(set.icons.heart).toMatchObject({ left: 0, top: 0, width: 24, height: 24 });
     expect(set.info?.license?.spdx).toBe("ISC");
-    // `home` is an alias of `house` upstream.
     expect(pick(set, "home", source).body).toBe(pick(set, "house", source).body);
   });
 
@@ -152,7 +145,6 @@ describe("sources", () => {
     expect(first.source).toBe("@iconify-json/made-up 1.0.0");
     expect(first.set.icons.dot.body).toBe('<circle r="1"/>');
     await loadSet("made-up", fetcher);
-    // The second load reads the version, then the cache, not the tarball.
     expect(asked.filter((u) => u.endsWith(".tgz"))).toHaveLength(1);
   });
 });
@@ -174,12 +166,9 @@ describe("the gallery", () => {
     const index = demoIndex([demo], "9.9.9");
     expect(index).toContain('export const VERSION = "9.9.9"');
     expect(index).toContain('license: "MIT",');
-    // The names ride inside a JSON string, so their quotes are escaped.
     expect(index).toContain('\\"favourite\\",');
     const module = dataModule("demo", "Demo Set", "MIT", "9.9.9", resolved.map((icon) => [icon.body, icon.viewBox]));
     expect(module).toContain("export const BODIES: Array<[body: string, viewBox: [number, number, number, number]]> = JSON.parse(");
-    // The bodies ride inside a JSON string inside a string literal, so a
-    // quote in a body arrives as backslash backslash backslash quote.
     expect(module).toContain('<path d=\\\\\\"M0 0h1v1z\\\\\\"/>');
     expect(module).toContain('<circle cx=\\\\\\"1\\\\\\" cy=\\\\\\"1\\\\\\" r=\\\\\\"1\\\\\\"/>');
     expect(dataIndex(["demo"])).toContain('"demo": () => import("./demo"),');

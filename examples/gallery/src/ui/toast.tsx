@@ -1,11 +1,8 @@
-// A short message over everything, for results no view can show: a file
-// being saved, a clipboard that refused.
 import { Overlay, safeArea, signal, Text, View } from "nsh";
 
 const message = signal("");
 let timer: number | undefined;
 
-/** Shows `text` for two seconds. A new message replaces the one showing. */
 export function toast(text: string) {
   message.set(text);
   clearTimeout(timer);

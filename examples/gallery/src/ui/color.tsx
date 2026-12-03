@@ -1,12 +1,8 @@
-// Color picking: the shade area, hue and hex every tint opens, and the swatch
-// that opens them for one color.
 import { View } from "nsh";
 import { Button, ColorArea, ColorField, ColorPicker, ColorSlider, ColorSwatch, Popover } from "nsh/base";
 import { popup } from "./theme";
 
-/** A round swatch a finger or a pointer presses. */
 export const swatch = "size-7 items-center justify-center rounded-full border border-border";
-/** The same swatch while it is the color in use. */
 export const swatchSelected = `${swatch} ring-2 ring-ring ring-offset-2 ring-offset-popover`;
 
 export function Picker(props: { value: string; onChange: (hex: string) => void }) {
@@ -33,7 +29,6 @@ export function Picker(props: { value: string; onChange: (hex: string) => void }
   );
 }
 
-/** A swatch that opens the picker for the one color it shows. */
 export function ColorStop(props: { testID: string; label: string; color: string; onPick: (hex: string) => void }) {
   return (
     <Popover

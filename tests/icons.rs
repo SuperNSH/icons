@@ -1,5 +1,3 @@
-//! The constants, the elements and the components, with two of the sets.
-
 use std::time::{Duration, SystemTime};
 
 use nsh_core::prelude::*;
@@ -16,7 +14,6 @@ fn a_constant_is_the_set_s_own_icon() {
     assert_eq!(lucide::HEART.name, "heart");
     assert_eq!(lucide::HEART.view_box, [0.0, 0.0, 24.0, 24.0]);
     assert!(lucide::HEART.body.contains("currentColor"));
-    // Known at compile time, so checked there.
     const { assert!(!lucide::HEART.multicolor) };
     const { assert!(logos::RUST.multicolor) };
     assert_eq!(lucide::set::INFO.license, "ISC");
@@ -64,7 +61,6 @@ fn tsx_gets_both_components_documented() {
     }
 }
 
-/// A circle flag's shape: a mask cuts the square to a circle.
 fn masked_flag() -> IconData {
     IconData {
         set: "fixture".into(),

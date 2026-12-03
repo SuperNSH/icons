@@ -1,7 +1,4 @@
 #!/usr/bin/env bash
-# Installs the base crate and two sets in a blank app with `nsh add`, type-checks and builds an import of
-# each, and checks that a misspelled icon fails. From the checkout: the packages take the base crate from
-# crates.io, where this version is not yet.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

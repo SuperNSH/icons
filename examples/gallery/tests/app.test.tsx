@@ -1,13 +1,7 @@
-// The explorer's screen: browsing a set, searching it, filtering variants,
-// and the copy and export actions, with the clipboard the test host seeds
-// and reads. The grids virtualize, so each test searches, or scrolls, before
-// it expects a row: one far down the alphabet never enters the window on its
-// own.
 import { expect, open, test } from "nsh/test";
 
 type App = Awaited<ReturnType<typeof open>>;
 
-/** Polls the clipboard until `want` holds, and returns what it settled on. */
 async function clipboardSettles(app: App, want: (text: string) => boolean): Promise<string> {
   let text = "";
   for (let tries = 0; tries < 50 && !want(text); tries++) {
@@ -18,7 +12,6 @@ async function clipboardSettles(app: App, want: (text: string) => boolean): Prom
 }
 
 test("the home lists every set, and a set's grid shows its icons", async () => {
-  // A desktop viewport, so the sidebar and detail pane stand open.
   const app = await open("../App.tsx", { width: 1400, height: 900 });
   await app.waitFor("text:supernsh-icons");
   await app.waitFor("id:card-lucide");
@@ -57,14 +50,12 @@ test("a set with weights gets its variant chips, and global search lists the set
   await app.waitFor("id:card-ph");
   await app.press("id:card-ph");
   await app.waitFor("id:suffix-fill");
-  // The sidebar virtualizes: Phosphor's row, 27 sets down, renders only once the list scrolled to it.
   await app.waitFor("id:set-ph");
   await app.type("id:search", "heart");
   await app.press("id:suffix-fill");
   await app.waitFor("id:tile-ph-heart-fill");
   await app.press("id:all-sets");
   await app.waitFor("id:hit-fluent");
-  // Lucide is the fifteenth set by matches: it renders once scrolled near.
   await app.scroll("id:hits", 1200);
   await app.waitFor("id:hit-lucide");
   expect(app.shows("text:17 matches")).toBe(true);
@@ -82,7 +73,6 @@ test("a name a global search shows jumps to its icon, in its set", async () => {
 
 test("a narrow window carries the sets and the detail in sheets", async () => {
   const app = await open("../App.tsx", { width: 720, height: 900 });
-  // The sidebar's title lives in the closed sheet; the Sets button is what shows.
   await app.waitFor("id:sets-button");
   await app.press("id:sets-button");
   await app.waitFor("id:all-sets");
@@ -118,7 +108,6 @@ test("the studio composes the export: shape, padding and fill retile the preview
 });
 
 test("the studio picks a raster format, sizes it, and hands the file to the downloader", async () => {
-  // The web platform, so the download button stands in the studio.
   const app = await open("../App.tsx", { width: 1400, height: 900, platform: "web" });
   await app.waitFor("id:card-lucide");
   await app.press("id:card-lucide");
