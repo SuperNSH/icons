@@ -18,7 +18,7 @@ nsh add supernsh-icons
 nsh add supernsh-icons-lucide
 ```
 
-That works in TSX apps and in Rust ones, where it also adds the crates to `Cargo.toml`. It needs NSH 0.7. A Rust app can use `cargo add supernsh-icons supernsh-icons-lucide` instead.
+That works in TSX apps and in Rust ones, where it also adds the crates to `Cargo.toml`. It needs NSH 0.8.0. A Rust app can use `cargo add supernsh-icons supernsh-icons-lucide` instead.
 
 The crates have Rust in them, so a TSX app that adds them builds with the Rust toolchain, and its web build needs LLVM's `clang` and `llvm-ar`.
 
@@ -86,7 +86,7 @@ view()
 | `supernsh_icons::lookup("lucide:heart")` | `supernsh_icons::find(lucide::set::ALL, "heart")` |
 | `supernsh-icons add lucide:heart` for a set with a crate | `import { lucideHeart } from "supernsh-icons-lucide"` |
 | `svgMarkup` and `svgDataUri` from `supernsh-icons` | from `supernsh-icons/markup` |
-| NSH 0.6 | NSH 0.7 |
+| NSH 0.6 | NSH 0.8 |
 
 `Icon` and `Glyph` take the props they took. An icon without a `color` now takes the text color around it. Files the CLI wrote keep working.
 
