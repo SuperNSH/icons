@@ -5,6 +5,10 @@ on:
     - cron: "17 4 * * 1"
   workflow_dispatch:
 
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
 permissions:
   actions: write
   contents: write
@@ -30,7 +34,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.fetch.outputs.version }}
         run: |
-          if git diff --quiet; then
+          if [ -z "$(git status --porcelain)" ]; then
             echo "Already at @iconify/json $VERSION."
             exit 0
           fi
