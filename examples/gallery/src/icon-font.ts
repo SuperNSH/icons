@@ -1,3 +1,4 @@
+// supernsh-icons: ph:gear-fill ph:heart-fill ph:house-fill ph:star-fill
 import type { GlyphData } from "supernsh-icons";
 import family from "../assets/icons.ttf";
 
