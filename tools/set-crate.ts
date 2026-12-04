@@ -88,7 +88,6 @@ export function nshJson(set: SetMeta, version: string): string {
 }
 
 export function libRs(set: SetMeta): string {
-  const krate = crateName(set.prefix).replaceAll("-", "_");
   return `#[rustfmt::skip]
 mod icons;
 

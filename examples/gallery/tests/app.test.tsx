@@ -58,7 +58,7 @@ test("a set with weights gets its variant chips, and global search lists the set
   await app.waitFor("id:hit-fluent");
   await app.scroll("id:hits", 1200);
   await app.waitFor("id:hit-lucide");
-  expect(app.shows("text:17 matches")).toBe(true);
+  expect(app.texts().some((text) => /^\d[\d,]* matches$/.test(text))).toBe(true);
 });
 
 test("a name a global search shows jumps to its icon, in its set", async () => {

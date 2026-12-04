@@ -1,4 +1,4 @@
-target/
+/target
 .nsh/
 node_modules/
 .DS_Store
@@ -6,3 +6,7 @@ node_modules/
 examples/gallery/src/data/
 examples/*/Cargo.lock
 examples/*/nsh.lock
+examples/tsx-app/drawn.png
+.zcode/
+.agents/
+.refs/

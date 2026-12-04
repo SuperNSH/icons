@@ -1,8 +1,11 @@
 use nsh_core::prelude::*;
 
+/// Icon-font glyph payload passed from TSX or Rust to [`Glyph`].
 #[derive(Debug, Clone, Default, PartialEq, JsObject)]
 pub struct GlyphData {
+    /// Registered font family name.
     pub family: SharedString,
+    /// Unicode codepoint for the glyph.
     pub codepoint: u32,
 }
 
@@ -15,15 +18,21 @@ impl From<crate::Glyph> for GlyphData {
     }
 }
 
+/// Properties for the [`Glyph`] component.
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct GlyphProps {
+    /// Glyph font family and codepoint to render.
     pub glyph: Prop<GlyphData>,
+    /// Font size in logical pixels.
     #[prop(default = 24.0)]
     pub size: Prop<f32>,
+    /// Text color applied to the glyph.
     pub color: Prop<Option<Hsla>>,
+    /// Accessibility label; omit for decorative glyphs.
     pub label: Prop<Option<SharedString>>,
 }
 
+/// Renders a single icon-font glyph.
 #[component]
 pub fn Glyph(props: GlyphProps) -> impl IntoElement {
     let GlyphProps {

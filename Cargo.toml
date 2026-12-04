@@ -1,11 +1,11 @@
 [package]
 name = "supernsh-icons"
 description = "Icons for Native Shell (NSH) apps, in Rust and TSX: one Icon component, icon-font glyphs, and a crate per Iconify set"
-version = "0.2.0"
-edition = "2024"
+version.workspace = true
+edition.workspace = true
 license = "MIT"
-repository = "https://github.com/SuperNSH/icons"
-authors = ["hmziqrs"]
+repository.workspace = true
+authors.workspace = true
 readme = "README.md"
 keywords = ["nshm", "nsh", "icons", "iconify", "svg"]
 include = ["/Cargo.toml", "/LICENSE", "/NOTICE.md", "/README.md", "/nsh.json", "/src/**", "/tsx/**"]

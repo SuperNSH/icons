@@ -1,12 +1,18 @@
 use nsh_core::element::ImageSrc;
 use nsh_core::prelude::*;
 
+/// SVG icon payload passed from TSX or Rust to [`Icon`].
 #[derive(Debug, Clone, Default, PartialEq, JsObject)]
 pub struct IconData {
+    /// Iconify set prefix (for example `"lucide"`).
     pub set: SharedString,
+    /// Icon name within the set.
     pub name: SharedString,
+    /// Inner SVG markup without the outer `<svg>` wrapper.
     pub body: SharedString,
+    /// Four-element SVG viewBox `[minX, minY, width, height]`.
     pub view_box: Vec<f32>,
+    /// True when the icon uses fixed palette colors instead of `currentColor`.
     pub multicolor: bool,
 }
 
@@ -41,15 +47,21 @@ impl From<crate::Icon> for IconData {
     }
 }
 
+/// Properties for the [`Icon`] component.
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct IconProps {
+    /// Icon data to render.
     pub icon: Prop<IconData>,
+    /// Height in logical pixels; width scales with the viewBox aspect ratio.
     #[prop(default = 24.0)]
     pub size: Prop<f32>,
+    /// Tint color for monochrome icons; ignored for multicolor icons.
     pub color: Prop<Option<Hsla>>,
+    /// Accessibility label; omit for decorative icons.
     pub label: Prop<Option<SharedString>>,
 }
 
+/// Renders an SVG icon at the given size and optional tint color.
 #[component]
 pub fn Icon(props: IconProps) -> impl IntoElement {
     let IconProps {
@@ -61,7 +73,11 @@ pub fn Icon(props: IconProps) -> impl IntoElement {
     view()
         .w(move || {
             let [_, _, width, height] = icon.with(|icon| icon.view_box());
-            px(size.get() * width / height)
+            px(if height > 0.0 {
+                size.get() * width / height
+            } else {
+                size.get()
+            })
         })
         .h(move || px(size.get()))
         .flex_shrink_0()

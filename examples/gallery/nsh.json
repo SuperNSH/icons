@@ -1,6 +1,7 @@
 {
   "name": "supernsh-icons gallery",
   "id": "dev.supernsh.icons.gallery",
+  "entry": "App.tsx",
   "version": "0.1.0",
   "build": 1,
   "capabilities": {
