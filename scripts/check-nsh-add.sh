@@ -7,8 +7,9 @@ version=$(cargo metadata --no-deps --format-version 1 | jq -er '.packages[] | se
 for crate in supernsh-icons supernsh-icons-logos supernsh-icons-lucide; do
   tarball=$root/target/package/$crate-$version.crate
   [ -f "$tarball" ] || { echo "missing $tarball; run scripts/publish-crates.sh verify first" >&2; exit 1; }
-  tar -tzf "$tarball" | grep -q "/nsh\.json$" || { echo "$tarball is missing nsh.json" >&2; exit 1; }
-  tar -tzf "$tarball" | grep -q "/tsx/" || { echo "$tarball is missing tsx/" >&2; exit 1; }
+  entries=$(tar -tzf "$tarball")
+  grep -q "/nsh\.json$" <<< "$entries" || { echo "$tarball is missing nsh.json" >&2; exit 1; }
+  grep -q "/tsx/" <<< "$entries" || { echo "$tarball is missing tsx/" >&2; exit 1; }
 done
 
 base_pkg=$root/target/package/supernsh-icons-$version
