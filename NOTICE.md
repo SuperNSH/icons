@@ -1,6 +1,6 @@
 # Notices
 
-The code in this repository is MIT licensed (`LICENSE`). The icon data is not ours, neither the sets under `sets` nor the ones the CLI downloads: each set keeps its own license, listed below from @iconify/json 2.2.564. An app that ships a set's icons must follow that set's license, including attribution where it asks for it.
+The code in this repository is MIT licensed (`LICENSE`). The icon data is not ours, neither the sets under `sets` nor the ones the CLI downloads: each set keeps its own license, listed below from @iconify/json 2.2.567. An app that ships a set's icons must follow that set's license, including attribution where it asks for it.
 
 - **Academicons** (`academicons`) by James Walsh <https://github.com/jpswalsh/academicons>: OFL-1.1 <https://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=OFL>
 - **Akar Icons** (`akar-icons`) by Arturo Wibawa <https://github.com/artcoholic/akar-icons>: MIT <https://github.com/artcoholic/akar-icons/blob/master/LICENSE>
@@ -145,7 +145,7 @@ The code in this repository is MIT licensed (`LICENSE`). The icon data is not ou
 - **Material Symbols Light** (`material-symbols-light`) by Google <https://github.com/google/material-design-icons>: Apache-2.0 <https://github.com/google/material-design-icons/blob/master/LICENSE>
 - **Matita** (`matita`) by matita.dev <https://github.com/matita-dev/icons>: MIT <https://github.com/matita-dev/icons/blob/main/LICENSE>
 - **Material Design Icons** (`mdi`) by Pictogrammers <https://github.com/Templarian/MaterialDesign>: Apache-2.0 <https://github.com/Templarian/MaterialDesign/blob/master/LICENSE>
-- **Material Design Light** (`mdi-light`) by Pictogrammers <https://github.com/Templarian/MaterialDesignLight>: OFL-1.1 <https://github.com/Templarian/MaterialDesignLight/blob/master/LICENSE.md>
+- **Material Design Light** (`mdi-light`) by Pictogrammers <https://github.com/Templarian/MaterialDesignLight>: Apache-2.0 <https://www.apache.org/licenses/LICENSE-2.0>
 - **Medical Icons** (`medical-icon`) by Samuel Frémondière <https://github.com/samcome/webfont-medical-icons>: MIT <https://github.com/samcome/webfont-medical-icons/blob/master/LICENSE>
 - **Memory Icons** (`memory`) by Pictogrammers <https://github.com/Pictogrammers/Memory>: Apache-2.0 <https://github.com/Pictogrammers/Memory/blob/main/LICENSE>
 - **Meteocons** (`meteocons`) by Bas Milius <https://github.com/basmilius/weather-icons>: MIT <https://github.com/basmilius/weather-icons/blob/dev/LICENSE>

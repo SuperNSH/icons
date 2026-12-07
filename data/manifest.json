@@ -263,7 +263,7 @@
   {
     "prefix": "cbi",
     "name": "Custom Brand Icons",
-    "total": 1818,
+    "total": 1862,
     "license": "CC-BY-NC-SA-4.0",
     "licenseUrl": "https://github.com/elax46/custom-brand-icons/blob/main/LICENSE",
     "author": "Emanuele & rchiileea",
@@ -341,7 +341,7 @@
   {
     "prefix": "circle-flags",
     "name": "Circle Flags",
-    "total": 444,
+    "total": 445,
     "license": "MIT",
     "licenseUrl": "https://github.com/HatScripts/circle-flags/blob/gh-pages/LICENSE",
     "author": "HatScripts",
@@ -384,7 +384,7 @@
   {
     "prefix": "codex",
     "name": "CodeX Icons",
-    "total": 216,
+    "total": 222,
     "license": "MIT",
     "licenseUrl": "https://github.com/davidabou/icons/blob/master/LICENSE",
     "author": "CodeX",
@@ -496,7 +496,7 @@
   {
     "prefix": "devicon",
     "name": "Devicon",
-    "total": 1175,
+    "total": 1209,
     "license": "MIT",
     "licenseUrl": "https://github.com/devicons/devicon/blob/master/LICENSE",
     "author": "konpa",
@@ -517,7 +517,7 @@
   {
     "prefix": "devicon-plain",
     "name": "Devicon Plain",
-    "total": 846,
+    "total": 864,
     "license": "MIT",
     "licenseUrl": "https://github.com/devicons/devicon/blob/master/LICENSE",
     "author": "konpa",
@@ -1539,7 +1539,7 @@
   {
     "prefix": "iconaut",
     "name": "Iconaut",
-    "total": 6824,
+    "total": 6888,
     "license": "MIT",
     "licenseUrl": "https://github.com/iconaut-design/icons/blob/main/LICENSE",
     "author": "Iconaut",
@@ -1844,7 +1844,7 @@
   {
     "prefix": "lucide",
     "name": "Lucide",
-    "total": 2151,
+    "total": 2181,
     "license": "ISC",
     "licenseUrl": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
     "author": "Lucide Contributors",
@@ -1865,7 +1865,7 @@
   {
     "prefix": "lucide-extended",
     "name": "Lucide Extended",
-    "total": 3069,
+    "total": 3108,
     "license": "ISC",
     "licenseUrl": "https://github.com/applifted/lucide-extended/blob/main/LICENSE",
     "author": "Applifted",
@@ -1977,7 +1977,7 @@
   {
     "prefix": "material-symbols",
     "name": "Material Symbols",
-    "total": 15806,
+    "total": 15816,
     "license": "Apache-2.0",
     "licenseUrl": "https://github.com/google/material-design-icons/blob/master/LICENSE",
     "author": "Google",
@@ -1998,7 +1998,7 @@
   {
     "prefix": "material-symbols-light",
     "name": "Material Symbols Light",
-    "total": 15871,
+    "total": 15881,
     "license": "Apache-2.0",
     "licenseUrl": "https://github.com/google/material-design-icons/blob/master/LICENSE",
     "author": "Google",
@@ -2046,8 +2046,8 @@
     "prefix": "mdi-light",
     "name": "Material Design Light",
     "total": 284,
-    "license": "OFL-1.1",
-    "licenseUrl": "https://github.com/Templarian/MaterialDesignLight/blob/master/LICENSE.md",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
     "author": "Pictogrammers",
     "authorUrl": "https://github.com/Templarian/MaterialDesignLight",
     "multicolor": false,
@@ -2428,7 +2428,7 @@
   {
     "prefix": "pinhead",
     "name": "Pinhead Map Icons",
-    "total": 2878,
+    "total": 2938,
     "license": "CC0-1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "author": "Quincy Morgan",
@@ -2506,7 +2506,7 @@
   {
     "prefix": "qlementine-icons",
     "name": "Qlementine Icons",
-    "total": 905,
+    "total": 921,
     "license": "MIT",
     "licenseUrl": "https://github.com/oclero/qlementine-icons/blob/master/LICENSE",
     "author": "Olivier Cléro",
@@ -2566,7 +2566,7 @@
   {
     "prefix": "reicon",
     "name": "Reicon",
-    "total": 6590,
+    "total": 6572,
     "license": "MIT",
     "licenseUrl": "https://github.com/dqev/reicon/blob/main/LICENSE",
     "author": "REICON",
@@ -2626,7 +2626,7 @@
   {
     "prefix": "selfhst",
     "name": "selfh.st/icons",
-    "total": 7492,
+    "total": 7524,
     "license": "CC-BY-4.0",
     "licenseUrl": "https://github.com/selfhst/icons/blob/main/LICENSE",
     "author": "selfh.st",
@@ -2665,7 +2665,7 @@
   {
     "prefix": "simple-icons",
     "name": "Simple Icons",
-    "total": 3476,
+    "total": 3477,
     "license": "CC0-1.0",
     "licenseUrl": "https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md",
     "author": "Simple Icons Collaborators",
@@ -3087,7 +3087,7 @@
   {
     "prefix": "tabler",
     "name": "Tabler Icons",
-    "total": 6581,
+    "total": 6898,
     "license": "MIT",
     "licenseUrl": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
     "author": "Paweł Kuna",
@@ -3160,7 +3160,7 @@
   {
     "prefix": "thesvg",
     "name": "theSVG",
-    "total": 3811,
+    "total": 3848,
     "license": "MIT",
     "licenseUrl": "https://github.com/glincker/thesvg/blob/main/LICENSE",
     "author": "thesvg.org",
@@ -3173,7 +3173,7 @@
   {
     "prefix": "thesvg-color",
     "name": "theSVG Color",
-    "total": 5243,
+    "total": 5378,
     "license": "MIT",
     "licenseUrl": "https://github.com/glincker/thesvg/blob/main/LICENSE",
     "author": "thesvg.org",
@@ -3368,7 +3368,7 @@
   {
     "prefix": "vadivam",
     "name": "Vadivam",
-    "total": 2020,
+    "total": 2070,
     "license": "MIT",
     "licenseUrl": "https://github.com/praveenjuge/vadivam/blob/main/LICENSE",
     "author": "Praveen Juge",
@@ -3381,7 +3381,7 @@
   {
     "prefix": "vscode-icons",
     "name": "VSCode Icons",
-    "total": 1723,
+    "total": 1770,
     "license": "MIT",
     "licenseUrl": "https://github.com/vscode-icons/vscode-icons/blob/master/LICENSE",
     "author": "Roberto Huertas",
