@@ -189,10 +189,11 @@ jobs:
           bun test
       - name: The TSX example, check and build without warnings, then test
         working-directory: examples/tsx-app
+        shell: bash
         run: |
           nsh check
           nsh build 2>&1 | tee build.log
-          ! grep -i warn build.log | grep -v 'without a doc comment'
+          if grep -i warn build.log | grep -v 'without a doc comment'; then exit 1; fi
           nsh test
       - name: The gallery's committed files match what the CLI writes now
         working-directory: examples/gallery
