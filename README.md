@@ -18,7 +18,7 @@ nsh add supernsh-icons
 nsh add supernsh-icons-lucide
 ```
 
-That works in TSX apps and in Rust ones, where it also adds the crates to `Cargo.toml`. It needs NSH 0.8.0. A Rust app can use `cargo add supernsh-icons supernsh-icons-lucide` instead.
+That works in TSX apps and in Rust ones, where it also adds the crates to `Cargo.toml`. It needs NSH 0.9.0. A Rust app can use `cargo add supernsh-icons supernsh-icons-lucide` instead.
 
 The crates have Rust in them, so a TSX app that adds them builds with the Rust toolchain, and its web build needs LLVM's `clang` and `llvm-ar`.
 
