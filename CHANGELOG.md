@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.3.0] - 2026-12-09
+
+- Require NSH 0.9.
+- CI run [48341531705](https://github.com/SuperNSH/icons/actions/runs/48341531705) passed every Linux, Windows, Android and web job; with GitHub's macOS runners unavailable, the macOS and iOS jobs' commands passed locally on 2026-12-09.
+
 ## [0.2.0] - 2026-11-25
 
 Needs NSH 0.7. The README's "Moving from 0.1" lists what to change.
