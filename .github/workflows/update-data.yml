@@ -29,6 +29,11 @@ jobs:
           version="$(curl -fsSL https://registry.npmjs.org/@iconify/json/latest | jq -r .version)"
           echo "version=$version" >> "$GITHUB_OUTPUT"
           bun tools/fetch-data.ts "$version"
+      - name: Write the gallery's files from the new data
+        working-directory: examples/gallery
+        run: |
+          (cd ../../cli && bun install --frozen-lockfile)
+          bun ../../cli/nsh-icons.ts gallery
       - name: Open a pull request when anything changed
         env:
           GH_TOKEN: ${{ github.token }}
@@ -45,8 +50,11 @@ jobs:
           git add -A
           git commit -m "chore(data): update @iconify/json to $VERSION"
           git push --force origin "$branch"
-          gh pr view "$branch" >/dev/null 2>&1 || gh pr create --base master --head "$branch" \
+          if ! gh pr view "$branch" >/dev/null 2>&1 && ! gh pr create --base master --head "$branch" \
             --title "chore(data): update @iconify/json to $VERSION" \
-            --body "The weekly data update. CI compiles every bundled set from the new data before this can merge; docs/sets.md shows what changed."
-          # A push with this job's token starts no workflow; a dispatch does.
+            --body "The weekly data update. CI compiles every bundled set from the new data before this can merge; docs/sets.md shows what changed."; then
+            git push origin --delete "$branch"
+            exit 1
+          fi
+          # why: a push with GITHUB_TOKEN starts no workflow run, so CI is dispatched here.
           gh workflow run ci.yml --ref "$branch"

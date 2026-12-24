@@ -1,6 +1,6 @@
 # Notices
 
-The code in this repository is MIT licensed (`LICENSE`). The icon data is not ours, neither the sets under `sets` nor the ones the CLI downloads: each set keeps its own license, listed below from @iconify/json 2.2.564. An app that ships a set's icons must follow that set's license, including attribution where it asks for it.
+The code in this repository is MIT licensed (`LICENSE`). The icon data is not ours, neither the sets under `sets` nor the ones the CLI downloads: each set keeps its own license, listed below from @iconify/json 2.2.573. An app that ships a set's icons must follow that set's license, including attribution where it asks for it.
 
 - **Academicons** (`academicons`) by James Walsh <https://github.com/jpswalsh/academicons>: OFL-1.1 <https://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=OFL>
 - **Akar Icons** (`akar-icons`) by Arturo Wibawa <https://github.com/artcoholic/akar-icons>: MIT <https://github.com/artcoholic/akar-icons/blob/master/LICENSE>
@@ -10,6 +10,7 @@ The code in this repository is MIT licensed (`LICENSE`). The icon data is not ou
 - **@icons** (`at-icons`) by Valentin Fossati <https://github.com/Voxybuns/at-icons>: MIT <https://github.com/Voxybuns/at-icons/blob/main/LICENSE>
 - **Basil** (`basil`) by Craftwork <https://www.figma.com/community/file/931906394678748246>: CC-BY-4.0 <https://creativecommons.org/licenses/by/4.0/>
 - **Bootstrap Icons** (`bi`) by The Bootstrap Authors <https://github.com/twbs/icons>: MIT <https://github.com/twbs/icons/blob/main/LICENSE.md>
+- **Biskit** (`biskit`) by Nikita Alekseiev <https://github.com/alekseevnn/biskit-icons>: MIT <https://github.com/alekseevnn/biskit-icons/blob/main/LICENSE>
 - **Bitcoin Icons** (`bitcoin-icons`) by Bitcoin Design Community <https://github.com/BitcoinDesign/Bitcoin-Icons>: MIT <https://github.com/BitcoinDesign/Bitcoin-Icons/blob/main/LICENSE-MIT>
 - **Boxicons** (`boxicons`) by Boxicons <https://github.com/box-icons/boxicons-core>: MIT <https://github.com/box-icons/boxicons-core/blob/main/LICENSE>
 - **Brandico** (`brandico`) by Fontello <https://github.com/fontello/brandico.font>: CC-BY-SA-3.0 <https://creativecommons.org/licenses/by-sa/3.0/>
@@ -19,7 +20,7 @@ The code in this repository is MIT licensed (`LICENSE`). The icon data is not ou
 - **Bytesize Icons** (`bytesize`) by Dan Klammer <https://github.com/danklammer/bytesize-icons>: MIT <https://github.com/danklammer/bytesize-icons/blob/master/LICENSE.md>
 - **Carbon** (`carbon`) by IBM <https://github.com/carbon-design-system/carbon/tree/main/packages/icons>: Apache-2.0
 - **Catppuccin Icons** (`catppuccin`) by Catppuccin <https://github.com/catppuccin/vscode-icons>: MIT <https://github.com/catppuccin/vscode-icons/blob/main/LICENSE>
-- **Custom Brand Icons** (`cbi`) by Emanuele & rchiileea <https://github.com/elax46/custom-brand-icons>: CC-BY-NC-SA-4.0 <https://github.com/elax46/custom-brand-icons/blob/main/LICENSE>
+- **Custom Brand Icons** (`cbi`) by Emanuele <https://github.com/elax46/custom-brand-icons>: MIT <https://github.com/elax46/custom-brand-icons/blob/main/LICENSE>
 - **Charm Icons** (`charm`) by Jay Newey <https://github.com/jaynewey/charm-icons>: MIT <https://github.com/jaynewey/charm-icons/blob/main/LICENSE>
 - **coolicons v4** (`ci`) by Kryston Schwarze <https://github.com/krystonschwarze/coolicons>: CC-BY-4.0 <https://creativecommons.org/licenses/by/4.0/>
 - **CoreUI Brands** (`cib`) by creativeLabs Łukasz Holeczek <https://github.com/coreui/coreui-icons>: CC0-1.0 <https://creativecommons.org/publicdomain/zero/1.0/>
@@ -79,6 +80,8 @@ The code in this repository is MIT licensed (`LICENSE`). The icon data is not ou
 - **Fluent Emoji Flat** (`fluent-emoji-flat`) by Microsoft Corporation <https://github.com/microsoft/fluentui-emoji>: MIT <https://github.com/microsoft/fluentui-emoji/blob/main/LICENSE>
 - **Fluent Emoji High Contrast** (`fluent-emoji-high-contrast`) by Microsoft Corporation <https://github.com/microsoft/fluentui-emoji>: MIT <https://github.com/microsoft/fluentui-emoji/blob/main/LICENSE>
 - **Fluent UI MDL2** (`fluent-mdl2`) by Microsoft Corporation <https://github.com/microsoft/fluentui/tree/master/packages/react-icons-mdl2>: MIT <https://github.com/microsoft/fluentui/blob/master/packages/react-icons-mdl2/LICENSE>
+- **FM Icons** (`fmicon`) by Prashant Sharma <https://github.com/Kakahaja07/fmicon>: CC-BY-4.0 <https://github.com/Kakahaja07/fmicon#licence>
+- **FM Icons Color** (`fmicon-color`) by Prashant Sharma <https://github.com/Kakahaja07/fmicon>: CC-BY-4.0 <https://github.com/Kakahaja07/fmicon#licence>
 - **Fontisto** (`fontisto`) by Kenan Gündoğan <https://github.com/kenangundogan/fontisto>: MIT <https://github.com/kenangundogan/fontisto/blob/master/LICENSE>
 - **FormKit Icons** (`formkit`) by FormKit, Inc <https://github.com/formkit/formkit/tree/master/packages/icons>: MIT <https://github.com/formkit/formkit/blob/master/packages/icons/LICENSE>
 - **Foundation** (`foundation`) by Zurb <https://github.com/zurb/foundation-icon-fonts>: MIT
@@ -145,7 +148,7 @@ The code in this repository is MIT licensed (`LICENSE`). The icon data is not ou
 - **Material Symbols Light** (`material-symbols-light`) by Google <https://github.com/google/material-design-icons>: Apache-2.0 <https://github.com/google/material-design-icons/blob/master/LICENSE>
 - **Matita** (`matita`) by matita.dev <https://github.com/matita-dev/icons>: MIT <https://github.com/matita-dev/icons/blob/main/LICENSE>
 - **Material Design Icons** (`mdi`) by Pictogrammers <https://github.com/Templarian/MaterialDesign>: Apache-2.0 <https://github.com/Templarian/MaterialDesign/blob/master/LICENSE>
-- **Material Design Light** (`mdi-light`) by Pictogrammers <https://github.com/Templarian/MaterialDesignLight>: OFL-1.1 <https://github.com/Templarian/MaterialDesignLight/blob/master/LICENSE.md>
+- **Material Design Light** (`mdi-light`) by Pictogrammers <https://github.com/Templarian/MaterialDesignLight>: Apache-2.0 <https://www.apache.org/licenses/LICENSE-2.0>
 - **Medical Icons** (`medical-icon`) by Samuel Frémondière <https://github.com/samcome/webfont-medical-icons>: MIT <https://github.com/samcome/webfont-medical-icons/blob/master/LICENSE>
 - **Memory Icons** (`memory`) by Pictogrammers <https://github.com/Pictogrammers/Memory>: Apache-2.0 <https://github.com/Pictogrammers/Memory/blob/main/LICENSE>
 - **Meteocons** (`meteocons`) by Bas Milius <https://github.com/basmilius/weather-icons>: MIT <https://github.com/basmilius/weather-icons/blob/dev/LICENSE>
@@ -154,6 +157,7 @@ The code in this repository is MIT licensed (`LICENSE`). The icon data is not ou
 - **MingCute Icon** (`mingcute`) by MingCute Design <https://github.com/Richard9394/MingCute>: Apache-2.0 <https://github.com/Richard9394/MingCute/blob/main/LICENSE>
 - **Myna UI Icons** (`mynaui`) by Praveen Juge <https://github.com/praveenjuge/mynaui-icons>: MIT <https://github.com/praveenjuge/mynaui-icons/blob/main/LICENSE>
 - **Nimbus** (`nimbus`) by Linkedstore S.A. <https://github.com/cyberalien/nimbus-icons>: MIT <https://github.com/cyberalien/nimbus-icons/blob/main/LICENSE>
+- **Nodo Icons** (`nodo`) by Nodo Icons <https://github.com/NodoIcons/nodoicons>: MIT <https://github.com/NodoIcons/nodoicons/blob/main/LICENSE>
 - **Nonicons** (`nonicons`) by yamatsum <https://github.com/yamatsum/nonicons>: MIT <https://github.com/yamatsum/nonicons/blob/master/LICENSE>
 - **Noto Emoji** (`noto`) by Google Inc <https://github.com/googlefonts/noto-emoji>: Apache-2.0 <https://github.com/googlefonts/noto-emoji/blob/main/svg/LICENSE>
 - **Noto Emoji (v1)** (`noto-v1`) by Google Inc <https://github.com/googlefonts/noto-emoji>: Apache-2.0 <https://github.com/googlefonts/noto-emoji/blob/main/svg/LICENSE>
@@ -172,12 +176,14 @@ The code in this repository is MIT licensed (`LICENSE`). The icon data is not ou
 - **Pepicons Print** (`pepicons-print`) by CyCraft <https://github.com/CyCraft/pepicons>: CC-BY-4.0 <https://github.com/CyCraft/pepicons/blob/dev/LICENSE>
 - **Phosphor** (`ph`) by Phosphor Icons <https://github.com/phosphor-icons/core>: MIT <https://github.com/phosphor-icons/core/blob/main/LICENSE>
 - **Pico-icon** (`picon`) by Picon Contributors <https://github.com/yne/picon>: OFL-1.1 <https://github.com/yne/picon/blob/master/OFL.txt>
+- **Pikaicons** (`pikaicons`) by Pikaicons <https://pikaicons.com>: MIT
 - **Pinhead Map Icons** (`pinhead`) by Quincy Morgan <https://github.com/waysidemapping/pinhead>: CC0-1.0 <https://creativecommons.org/publicdomain/zero/1.0/>
 - **Pixel Icon** (`pixel`) by HackerNoon <https://github.com/hackernoon/pixel-icon-library>: CC-BY-4.0 <https://creativecommons.org/licenses/by/4.0/>
 - **Pixelarticons** (`pixelarticons`) by Gerrit Halfmann <https://github.com/halfmage/pixelarticons>: MIT <https://github.com/halfmage/pixelarticons/blob/master/LICENSE>
 - **Prime Icons** (`prime`) by PrimeTek <https://github.com/primefaces/primeicons>: MIT <https://github.com/primefaces/primeicons/blob/master/LICENSE>
 - **ProIcons** (`proicons`) by ProCode <https://github.com/ProCode-Software/proicons>: MIT <https://github.com/ProCode-Software/proicons/blob/main/LICENSE>
 - **Pullo Icons** (`pullo`) by Andrej Rus <https://github.com/pullo-si/pullo-icons>: MIT <https://github.com/pullo-si/pullo-icons/blob/main/LICENSE>
+- **QingIcon** (`qingicon`) by Asorn <https://github.com/asorn/qingicon-open>: Apache-2.0 <https://github.com/asorn/qingicon-open/blob/main/LICENSE>
 - **Qlementine Icons** (`qlementine-icons`) by Olivier Cléro <https://github.com/oclero/qlementine-icons>: MIT <https://github.com/oclero/qlementine-icons/blob/master/LICENSE>
 - **Quill Icons** (`quill`) by Casper Lourens <https://www.figma.com/community/file/1034432054377533052/Quill-Iconset>: MIT <https://github.com/yourtempo/tempo-quill-icons/blob/main/LICENSE>
 - **Radix Icons** (`radix-icons`) by WorkOS <https://github.com/radix-ui/icons>: MIT <https://github.com/radix-ui/icons/blob/master/LICENSE>
@@ -191,6 +197,7 @@ The code in this repository is MIT licensed (`LICENSE`). The icon data is not ou
 - **SidekickIcons** (`sidekickicons`) by Andri Soone <https://github.com/ndri/sidekickicons>: MIT <https://github.com/ndri/sidekickicons/blob/master/LICENSE>
 - **Simple Icons** (`simple-icons`) by Simple Icons Collaborators <https://github.com/simple-icons/simple-icons>: CC0-1.0 <https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md>
 - **Simple line icons** (`simple-line-icons`) by Sabbir Ahmed <https://github.com/thesabbir/simple-line-icons>: MIT <https://github.com/thesabbir/simple-line-icons/blob/master/LICENSE.md>
+- **Siunta Icons** (`siunta`) by Kokybiška svetainė <https://github.com/ello-lithuania/siunta-icons>: MIT <https://github.com/ello-lithuania/siunta-icons/blob/main/LICENSE>
 - **Skill Icons** (`skill-icons`) by tandpfun <https://github.com/tandpfun/skill-icons>: MIT <https://github.com/tandpfun/skill-icons/blob/main/LICENSE>
 - **Solar** (`solar`) by 480 Design <https://www.figma.com/community/file/1166831539721848736>: CC-BY-4.0 <https://creativecommons.org/licenses/by/4.0/>
 - **Stash Icons** (`stash`) by Pingback LLC <https://github.com/stash-ui/icons>: MIT <https://github.com/stash-ui/icons/blob/master/LICENSE>
