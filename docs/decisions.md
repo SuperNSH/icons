@@ -14,7 +14,7 @@ Fonts are still useful when an app wants one file and text-like glyphs, so `supe
 
 Iconify's `@iconify/json` has every set we would want, already normalized: over 260 sets and about 465,000 icons (pinned in `data/VERSION`). Its gzipped JSON for all of them is about 122 MB. Committing and publishing all of it would be hundreds of crates to keep.
 
-- **A crate each (35 sets, about 133,000 icons).** The most used UI sets, brands, logos and flags, listed in `tools/sets.ts`.
+- **A crate each (35 sets, about 136,000 icons).** The most used UI sets, brands, logos and flags, listed in `tools/sets.ts`.
 - **Everything else, through the CLI.** `supernsh-icons add set:name` fetches the set's own `@iconify-json/<prefix>` package, caches it, and writes just the named icons into the app, as TS or as Rust constants. This is how unplugin-icons and shadcn work: the app holds only the icons it uses.
 
 The CLI reads a set's crate when it runs from a checkout, so what it writes for such a set is byte for byte what the crate has.
