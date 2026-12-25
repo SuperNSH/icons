@@ -145,7 +145,7 @@ GitHub Actions does all compiling and testing:
 - Runs the CLI's tests under Bun, and the TSX example's and the gallery's under `nsh test`.
 - Draws the TSX example with AppKit and keeps the picture as an artifact.
 - Checks that the committed data is the pinned release's, and that the gallery's committed files match what the CLI writes.
-- On `master`, packages the gallery in `examples/gallery` for macOS, Linux and Windows on both x86_64 and arm64, plus the iOS simulator, Android and the web, and replaces the `latest` release with those nine builds (the downloads in [Try the gallery](#try-the-gallery)).
+- On `master`, packages the gallery in `examples/gallery` for macOS, Linux and Windows on both x86_64 and arm64, plus the iOS simulator, Android and the web, and replaces the `latest` release with those builds (the downloads in [Try the gallery](#try-the-gallery)). The macOS and iOS simulator builds are added when their jobs finish; until then the release keeps the previous ones.
 - On `master`, deploys the gallery's web build to GitHub Pages at https://supernsh.github.io/icons/ (the repository's name is the site's subpath; NSH's web build uses relative asset paths, so it serves from any).
 
 A weekly workflow moves the pin to the newest `@iconify/json` and opens a pull request.
