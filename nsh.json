@@ -1,5 +1,5 @@
 {
-  "nsh": ">=0.11.0",
+  "nsh": ">=0.11.1",
   "exports": {
     "supernsh-icons/markup": "tsx/markup.ts",
     "supernsh-icons/iconify": "tsx/iconify.ts"
