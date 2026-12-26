@@ -4,6 +4,6 @@
     "supernsh-icons-svg-spinners": "tsx/index.ts"
   },
   "dependencies": {
-    "supernsh-icons": "^0.5.0"
+    "supernsh-icons": "^0.6.0"
   }
 }
