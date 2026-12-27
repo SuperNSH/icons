@@ -28,6 +28,7 @@ impl Kind {
         }
     }
 
+    #[cfg(not(any(target_os = "ios", target_os = "android")))]
     pub fn extension(self) -> &'static str {
         match self {
             Self::Svg => "svg",
@@ -36,6 +37,7 @@ impl Kind {
         }
     }
 
+    #[cfg(not(any(target_os = "ios", target_os = "android")))]
     pub fn label(self) -> &'static str {
         match self {
             Self::Svg => "SVG image",
