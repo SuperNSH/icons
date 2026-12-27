@@ -177,45 +177,6 @@ mod tests {
         frozen(&crate::markup(body, view_box))
     }
 
-    fn draws_nothing(markup: &str) -> bool {
-        ![
-            "<path",
-            "<circle",
-            "<rect",
-            "<ellipse",
-            "<polygon",
-            "<polyline",
-            "<line ",
-        ]
-        .iter()
-        .any(|tag| markup.contains(tag))
-    }
-
-    #[test]
-    fn every_line_md_icon_is_still_vectors_without_masks_or_animation() {
-        let mut empty = Vec::new();
-        for icon in supernsh_icons_line_md::set::ALL {
-            let plan = line_md(icon.body, icon.view_box);
-            assert!(!plan.is_bitmap(), "{} is a bitmap", icon.name);
-            for tag in ["<mask", "<animate", "<set "] {
-                assert!(!plan.markup().contains(tag), "{} keeps {tag}", icon.name);
-            }
-            if draws_nothing(plan.markup()) {
-                empty.push(icon.name);
-            }
-        }
-        assert!(empty.len() < 10, "these draw nothing: {empty:?}");
-    }
-
-    #[test]
-    fn every_spinner_is_still_without_animation() {
-        for icon in supernsh_icons_svg_spinners::set::ALL {
-            let plan = line_md(icon.body, icon.view_box);
-            assert!(!plan.markup().contains("<animate"), "{}", icon.name);
-            assert!(!draws_nothing(plan.markup()), "{}", icon.name);
-        }
-    }
-
     #[test]
     fn current_color_in_a_mask_counts_as_white() {
         let markup =

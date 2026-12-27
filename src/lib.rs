@@ -69,6 +69,12 @@ pub fn find(icons: &[Icon], name: &str) -> Option<Icon> {
         .map(|at| icons[at])
 }
 
+#[doc(hidden)]
+pub fn still_picture(icon: &Icon) -> (String, bool) {
+    let plan = draw::frozen(&icon.markup());
+    (plan.markup().to_owned(), plan.is_bitmap())
+}
+
 pub fn icon(icon: Icon) -> Svg {
     let markup = icon.markup();
     if !draw::moves(&markup) {
