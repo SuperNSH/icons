@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { type IconifySet, resolveAll, rustName, tsName } from "../../tsx/iconify.ts";
+import { find } from "../../tsx/set.ts";
 import { dataIndex, dataModule, demoIndex, demoSet } from "../gallery.ts";
 import { buildFont, fontProblem, glyphModule, iconModule, idsIn, parseId, type Picked, pick, rustString } from "../generate.ts";
 import { glyphContours, signedArea } from "../outline.ts";
@@ -64,6 +65,8 @@ describe("set crates", () => {
     const rust = rustModule(meta, icons);
     expect(exportsIn(ts).map((e) => e.icon.name)).toEqual(icons.map((i) => i.name));
     expect(ts).toContain('export const fixtureWide: IconData = {"set":"fixture","name":"wide"');
+    expect(ts).toContain(`INFO: {"prefix":"fixture","name":"Fixture","license":"MIT","author":"Ada","multicolor":false,"total":${icons.length}},`);
+    expect(ts).toContain(`ALL: [${icons.map((i) => tsNames("fixture", icons, new Map()).get(i.name)).join(", ")}],`);
     expect(rust).toContain("pub const I_1K: Icon = Icon {");
     expect(rust).toContain(`total: ${icons.length} }`);
     expect(rust.match(/super::/g)).toHaveLength(icons.length);
@@ -167,6 +170,16 @@ describe("export names", () => {
     for (const line of module.split("\n").filter((l) => l.startsWith("export const"))) {
       expect(crate).toContain(line.slice(0, line.indexOf("{")));
     }
+  });
+});
+
+describe("set lookup", () => {
+  test("find takes the whole name from a sorted list", () => {
+    const icons = ["a", "a-1", "b", "heart"].map((name) => ({ name }));
+    expect(icons.map((icon) => find(icons, icon.name))).toEqual(icons);
+    expect(find(icons, "c")).toBeUndefined();
+    expect(find(icons, "zz")).toBeUndefined();
+    expect(find([], "a")).toBeUndefined();
   });
 });
 
