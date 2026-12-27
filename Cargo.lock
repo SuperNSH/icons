@@ -2057,6 +2057,8 @@ dependencies = [
  "nsh-engine",
  "nsh-testing",
  "roxmltree 0.21.2",
+ "serde",
+ "serde_json",
  "supernsh-icons-line-md",
  "supernsh-icons-logos",
  "supernsh-icons-lucide",

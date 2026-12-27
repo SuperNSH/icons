@@ -1,6 +1,8 @@
 #[cfg(not(target_arch = "wasm32"))]
 mod bake;
 mod draw;
+#[cfg(feature = "iconify")]
+pub mod iconify;
 mod motion;
 pub mod ui;
 
@@ -32,6 +34,22 @@ impl Icon {
     pub fn markup(&self) -> String {
         markup(self.body, self.view_box)
     }
+}
+
+pub fn svg_markup(icon: &Icon) -> String {
+    icon.markup()
+}
+
+pub fn svg_data_uri(icon: &Icon) -> String {
+    let mut uri = String::from("data:image/svg+xml,");
+    for byte in icon.markup().bytes() {
+        if byte.is_ascii_alphanumeric() || b"-_.!~*'()".contains(&byte) {
+            uri.push(char::from(byte));
+        } else {
+            uri.push_str(&format!("%{byte:02X}"));
+        }
+    }
+    uri
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]

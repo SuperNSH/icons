@@ -29,6 +29,27 @@ fn markup_is_a_whole_svg_document() {
 }
 
 #[test]
+fn a_data_uri_escapes_what_encode_uri_component_escapes() {
+    let dot = supernsh_icons::Icon {
+        set: "x",
+        name: "dot",
+        body: "<path d=\"é#%\"/>",
+        view_box: [0.0, 0.0, 2.0, 2.0],
+        multicolor: false,
+    };
+    assert_eq!(supernsh_icons::svg_markup(&dot), dot.markup());
+    let uri = supernsh_icons::svg_data_uri(&dot);
+    assert!(
+        uri.starts_with("data:image/svg+xml,%3Csvg%20xmlns%3D%22"),
+        "{uri}"
+    );
+    assert!(
+        uri.contains("%3Cpath%20d%3D%22%C3%A9%23%25%22%2F%3E"),
+        "{uri}"
+    );
+}
+
+#[test]
 fn every_set_s_list_is_sorted_so_lookups_find_each_icon() {
     for (info, icons) in [
         (lucide::set::INFO, lucide::set::ALL),

@@ -31,10 +31,15 @@ name = "supernsh_icons"
 [dependencies]
 nsh-core = { workspace = true, features = ["svg"] }
 roxmltree = "0.21"
+serde = { version = "1", features = ["derive"], optional = true }
+serde_json = { version = "1", optional = true }
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 i_overlay = "9.5"
 usvg = { version = "0.51.0", default-features = false }
+
+[features]
+iconify = ["dep:serde", "dep:serde_json"]
 
 [dev-dependencies]
 nsh-core = { workspace = true, features = ["declarations"] }
