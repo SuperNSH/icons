@@ -1,6 +1,7 @@
 use std::cell::RefCell;
 use std::collections::HashMap;
 
+use nsh_core::element::{LinkedSignal, linked_signal};
 use nsh_core::prelude::*;
 
 use crate::motion::{Motion, is_animated};
@@ -137,24 +138,23 @@ pub(crate) fn moves(markup: &str) -> bool {
 pub(crate) fn frames(
     source: impl Fn() -> String + 'static,
     animate: impl Fn() -> bool + 'static,
-) -> Signal<Plan> {
+) -> LinkedSignal<Plan> {
     use std::time::Duration;
 
     const FRAME: Duration = Duration::from_millis(33);
 
-    let shown = signal(untracked(|| {
-        first(&source(), animate() && !reduce_motion())
-    }));
+    let wanted = computed(move || (source(), animate() && !reduce_motion()));
+    let shown = linked_signal(move || {
+        let (markup, play) = wanted.get();
+        first(&markup, play)
+    });
     let task = stored(None::<Spawned<()>>);
     effect(move || {
-        let markup = source();
-        let play = animate() && !reduce_motion();
+        let (markup, play) = wanted.get();
         task.replace(None);
         let Some(motion) = Motion::parse(&white_masks(&markup)).filter(|_| play) else {
-            shown.set(frozen(&markup));
             return;
         };
-        shown.set(moving(motion.frame(0.0)));
         task.replace(Some(spawn(async move {
             let started = nsh_core::time::now();
             loop {
@@ -178,18 +178,15 @@ pub(crate) fn frames(
 pub(crate) fn frames(
     source: impl Fn() -> String + 'static,
     animate: impl Fn() -> bool + 'static,
-) -> Signal<Plan> {
-    let pick = move || {
+) -> LinkedSignal<Plan> {
+    linked_signal(move || {
         let markup = source();
         if animate() && !reduce_motion() {
             Plan::Vector(white_masks(&markup))
         } else {
             frozen(&markup)
         }
-    };
-    let shown = signal(untracked(&pick));
-    effect(move || shown.set(pick()));
-    shown
+    })
 }
 
 #[cfg(all(test, not(target_arch = "wasm32")))]
