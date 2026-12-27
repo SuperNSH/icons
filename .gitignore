@@ -7,6 +7,8 @@ examples/gallery/src/data/
 examples/*/Cargo.lock
 examples/*/nsh.lock
 examples/tsx-app/drawn.png
+examples/frames/*.png
+.nsh/
 .zcode/
 .agents/
 .refs/

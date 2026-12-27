@@ -1,0 +1,17 @@
+{
+  "name": "supernsh-icons frames",
+  "id": "dev.supernsh.icons.frames",
+  "entry": "App.tsx",
+  "version": "0.1.0",
+  "build": 1,
+  "capabilities": {},
+  "dependencies": {
+    "frames-rust": { "path": "rust" },
+    "supernsh-icons": { "path": "../.." },
+    "supernsh-icons-circle-flags": { "path": "../../sets/circle-flags" },
+    "supernsh-icons-line-md": { "path": "../../sets/line-md" },
+    "supernsh-icons-mingcute": { "path": "../../sets/mingcute" },
+    "supernsh-icons-radix-icons": { "path": "../../sets/radix-icons" },
+    "supernsh-icons-svg-spinners": { "path": "../../sets/svg-spinners" }
+  }
+}
