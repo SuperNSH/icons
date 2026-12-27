@@ -103,7 +103,9 @@ pub fn encode(kind: Kind, job: &ExportJob) -> Result<Vec<u8>, String> {
     }
     let colors: Vec<u8> = pixels
         .data()
-        .chunks_exact(4)
+        .as_chunks::<4>()
+        .0
+        .iter()
         .flat_map(|pixel| [pixel[0], pixel[1], pixel[2]])
         .collect();
     let mut out = Vec::new();
