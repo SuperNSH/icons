@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
@@ -45,6 +46,13 @@ const fetchBytes: Fetcher = async (url) => {
   return new Uint8Array(await response.arrayBuffer());
 };
 
+function verified(bytes: Uint8Array, integrity: unknown, name: string): Uint8Array {
+  if (integrity !== `sha512-${createHash("sha512").update(bytes).digest("base64")}`) {
+    throw new Error(`${name}: the download does not match the registry's sha512`);
+  }
+  return bytes;
+}
+
 function cacheDir(): string {
   return join(process.env.XDG_CACHE_HOME ?? join(homedir(), ".cache"), "supernsh-icons");
 }
@@ -89,7 +97,7 @@ export async function loadSet(prefix: string, fetcher: Fetcher = fetchBytes): Pr
   const version: string = meta.version;
   const cached = join(cacheDir(), `${prefix}@${version}+info.json`);
   if (existsSync(cached)) return { set: JSON.parse(await readFile(cached, "utf8")), source: `@iconify-json/${prefix} ${version}` };
-  const files = untgz(await fetcher(meta.dist.tarball));
+  const files = untgz(verified(await fetcher(meta.dist.tarball), meta.dist.integrity, `@iconify-json/${prefix} ${version}`));
   const json = files.get("package/icons.json");
   if (!json) throw new Error(`@iconify-json/${prefix} ${version} has no icons.json`);
   const set: IconifySet = JSON.parse(new TextDecoder().decode(json));

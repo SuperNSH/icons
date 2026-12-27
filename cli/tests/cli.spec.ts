@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -242,10 +243,12 @@ describe("sources", () => {
     process.env.XDG_CACHE_HOME = await mkdtemp(join(tmpdir(), "nsh-icons-"));
     const icons = JSON.stringify({ prefix: "made-up", icons: { dot: { body: "<circle r=\"1\"/>" } } });
     const asked: string[] = [];
+    const tarball = tgz({ "package/icons.json": icons, "package/info.json": JSON.stringify({ name: "Made Up", palette: true, license: { spdx: "MIT" } }) });
+    const integrity = `sha512-${createHash("sha512").update(tarball).digest("base64")}`;
     const fetcher = async (url: string) => {
       asked.push(url);
-      if (url.endsWith("/latest")) return new TextEncoder().encode(JSON.stringify({ version: "1.0.0", dist: { tarball: "https://x/made-up.tgz" } }));
-      return tgz({ "package/icons.json": icons, "package/info.json": JSON.stringify({ name: "Made Up", palette: true, license: { spdx: "MIT" } }) });
+      if (url.endsWith("/latest")) return new TextEncoder().encode(JSON.stringify({ version: "1.0.0", dist: { tarball: "https://x/made-up.tgz", integrity } }));
+      return tarball;
     };
     const first = await loadSet("made-up", fetcher);
     expect(first.source).toBe("@iconify-json/made-up 1.0.0");
@@ -256,6 +259,15 @@ describe("sources", () => {
       expect([dot.multicolor, dot.license, dot.setName]).toEqual([true, "MIT", "Made Up"]);
     }
     expect(asked.filter((u) => u.endsWith(".tgz"))).toHaveLength(1);
+  });
+
+  test("a download that does not match the registry's hash is refused and not kept", async () => {
+    process.env.XDG_CACHE_HOME = await mkdtemp(join(tmpdir(), "nsh-icons-"));
+    const meta = { version: "1.0.0", dist: { tarball: "https://x/made-up.tgz", integrity: "sha512-AAAA" } };
+    const fetcher = async (url: string) =>
+      url.endsWith("/latest") ? new TextEncoder().encode(JSON.stringify(meta)) : tgz({ "package/icons.json": "{}" });
+    for (let attempt = 0; attempt < 2; attempt++) await expect(loadSet("made-up", fetcher)).rejects.toThrow("does not match the registry's sha512");
+    expect(existsSync(join(process.env.XDG_CACHE_HOME, "supernsh-icons"))).toBe(false);
   });
 });
 
