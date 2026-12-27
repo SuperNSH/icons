@@ -72,7 +72,7 @@ pub fn find(icons: &[Icon], name: &str) -> Option<Icon> {
 pub fn icon(icon: Icon) -> Svg {
     let markup = icon.markup();
     if !draw::moves(&markup) {
-        return svg(ImageSrc::svg_markup(draw::frozen(&markup).markup()));
+        return svg(ImageSrc::svg_markup(draw::element(&markup).markup()));
     }
     let shown = draw::frames(move || markup.clone(), || true);
     svg(move || ImageSrc::svg_markup(shown.with(|plan| plan.markup().to_owned()).as_str()))

@@ -90,6 +90,22 @@ fn first(markup: &str, play: bool) -> Plan {
     }
 }
 
+#[cfg(target_arch = "wasm32")]
+pub(crate) fn element(markup: &str) -> Plan {
+    frozen(markup)
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+pub(crate) fn element(markup: &str) -> Plan {
+    let plan = frozen(markup);
+    if plan.is_bitmap()
+        && let Some(baked) = crate::bake::bake(&white_masks(markup), true)
+    {
+        return Plan::Vector(baked);
+    }
+    plan
+}
+
 pub(crate) fn moves(markup: &str) -> bool {
     is_animated(markup)
 }

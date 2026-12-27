@@ -20,7 +20,7 @@ pub(crate) fn needs_bake(markup: &str) -> bool {
     markup.contains("<mask") || markup.contains(r#"stop-color="currentColor""#)
 }
 
-pub(crate) fn bake(markup: &str, drop_filters: bool) -> Option<String> {
+pub(crate) fn bake(markup: &str, vector_only: bool) -> Option<String> {
     let (r, g, b) = SENTINELS
         .into_iter()
         .find(|(r, g, b)| !markup.contains(&format!("#{r:02x}{g:02x}{b:02x}")))?;
@@ -37,21 +37,23 @@ pub(crate) fn bake(markup: &str, drop_filters: bool) -> Option<String> {
     .ok()?;
     let (width, height) = (tree.size().width(), tree.size().height());
     let mut baker = Baker {
+        gradients: Vec::new(),
         current: usvg::Color::new_rgb(r, g, b),
         tolerance: width.max(height) / 1500.0,
         reach: width.max(height),
-        drop_filters,
+        vector_only,
         points: 0,
     };
     let mut paints = Vec::new();
     baker.group(tree.root(), skia::Transform::identity(), 1.0, &mut paints)?;
-    Some(document(width, height, &paints))
+    Some(document(width, height, &paints, &baker.gradients))
 }
 
 #[derive(Clone, Copy, PartialEq)]
 enum Ink {
     Current,
     Rgb(u8, u8, u8),
+    Gradient(usize),
 }
 
 struct Paint {
@@ -64,8 +66,9 @@ struct Baker {
     current: usvg::Color,
     tolerance: f32,
     reach: f32,
-    drop_filters: bool,
+    vector_only: bool,
     points: usize,
+    gradients: Vec<String>,
 }
 
 fn combine(a: &Shapes, b: &Shapes, rule: OverlayRule) -> Shapes {
@@ -137,7 +140,7 @@ impl Baker {
         out: &mut Vec<Paint>,
     ) -> Option<()> {
         if group.blend_mode() != usvg::BlendMode::Normal
-            || (!group.filters().is_empty() && !self.drop_filters)
+            || (!group.filters().is_empty() && !self.vector_only)
         {
             return None;
         }
@@ -172,6 +175,7 @@ impl Baker {
         let mut cells = Vec::new();
         for paint in paints {
             let luminance = match (mask.kind(), paint.ink) {
+                (_, Ink::Gradient(_)) => return None,
                 (usvg::MaskType::Alpha, _) | (_, Ink::Current) => 1.0,
                 (_, Ink::Rgb(r, g, b)) => {
                     (0.2126 * f32::from(r) + 0.7152 * f32::from(g) + 0.0722 * f32::from(b)) / 255.0
@@ -330,9 +334,75 @@ impl Baker {
                 out.push(Paint { shape, ink, alpha });
                 Some(())
             }
-            usvg::Paint::LinearGradient(gradient) => self.bands(shape, gradient, ts, alpha, out),
+            usvg::Paint::LinearGradient(gradient) => {
+                let tinted = gradient.stops().iter().all(|s| s.color() == self.current);
+                if tinted || !self.vector_only {
+                    return self.bands(shape, gradient, ts, alpha, out);
+                }
+                let geometry = format!(
+                    r#"x1="{}" y1="{}" x2="{}" y2="{}""#,
+                    gradient.x1(),
+                    gradient.y1(),
+                    gradient.x2(),
+                    gradient.y2()
+                );
+                let ink = self.gradient("linearGradient", &geometry, gradient, ts);
+                out.push(Paint { shape, ink, alpha });
+                Some(())
+            }
+            usvg::Paint::RadialGradient(gradient) if self.vector_only => {
+                let geometry = format!(
+                    r#"cx="{}" cy="{}" r="{}" fx="{}" fy="{}" fr="{}""#,
+                    gradient.cx(),
+                    gradient.cy(),
+                    gradient.r().get(),
+                    gradient.fx(),
+                    gradient.fy(),
+                    gradient.fr().get()
+                );
+                let ink = self.gradient("radialGradient", &geometry, gradient, ts);
+                out.push(Paint { shape, ink, alpha });
+                Some(())
+            }
             usvg::Paint::RadialGradient(_) | usvg::Paint::Pattern(_) => None,
         }
+    }
+
+    fn gradient(
+        &mut self,
+        tag: &str,
+        geometry: &str,
+        gradient: &usvg::BaseGradient,
+        ts: skia::Transform,
+    ) -> Ink {
+        let at = self.gradients.len();
+        let full = ts.pre_concat(gradient.transform());
+        let spread = match gradient.spread_method() {
+            usvg::SpreadMethod::Pad => "pad",
+            usvg::SpreadMethod::Reflect => "reflect",
+            usvg::SpreadMethod::Repeat => "repeat",
+        };
+        let mut element = format!(
+            r#"<{tag} id="g{at}" gradientUnits="userSpaceOnUse" spreadMethod="{spread}" gradientTransform="matrix({} {} {} {} {} {})" {geometry}>"#,
+            full.sx, full.ky, full.kx, full.sy, full.tx, full.ty
+        );
+        for stop in gradient.stops() {
+            let color = stop.color();
+            let paint = if color == self.current {
+                "currentColor".to_owned()
+            } else {
+                format!("#{:02x}{:02x}{:02x}", color.red, color.green, color.blue)
+            };
+            let _ = write!(
+                element,
+                r#"<stop offset="{}" stop-color="{paint}" stop-opacity="{}"/>"#,
+                stop.offset().get(),
+                stop.opacity().get()
+            );
+        }
+        let _ = write!(element, "</{tag}>");
+        self.gradients.push(element);
+        Ink::Gradient(at)
     }
 
     fn bands(
@@ -529,10 +599,13 @@ fn fill_rule(rule: usvg::FillRule) -> FillRule {
     }
 }
 
-fn document(width: f32, height: f32, paints: &[Paint]) -> String {
+fn document(width: f32, height: f32, paints: &[Paint], gradients: &[String]) -> String {
     let mut out = format!(
         r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}">"#
     );
+    if !gradients.is_empty() {
+        let _ = write!(out, "<defs>{}</defs>", gradients.concat());
+    }
     for paint in paints {
         out.push_str(r#"<path d=""#);
         for contour in paint.shape.iter().flatten() {
@@ -550,6 +623,9 @@ fn document(width: f32, height: f32, paints: &[Paint]) -> String {
             Ink::Current => out.push_str(r#"" fill="currentColor""#),
             Ink::Rgb(r, g, b) => {
                 let _ = write!(out, r##"" fill="#{r:02x}{g:02x}{b:02x}""##);
+            }
+            Ink::Gradient(at) => {
+                let _ = write!(out, r##"" fill="url(#g{at})""##);
             }
         }
         if paint.alpha < 0.999 {
@@ -616,6 +692,22 @@ mod tests {
         assert!(!out.contains("linearGradient"));
         assert!(out.matches(r#"fill="currentColor""#).count() > 4, "{out}");
         assert!(out.contains("fill-opacity"));
+    }
+
+    #[test]
+    fn a_vector_only_drawing_keeps_the_mask_and_the_gradient() {
+        let body = svg(
+            r##"<defs><radialGradient id="g"><stop offset="0" stop-color="#f00"/><stop offset="1" stop-color="#00f"/></radialGradient></defs><mask id="m"><circle cx="12" cy="12" r="8" fill="#fff"/></mask><path fill="url(#g)" d="M0 0h24v24H0z" mask="url(#m)"/>"##,
+        );
+        assert_eq!(bake(&body, false), None);
+        let out = bake(&body, true).expect("a vector drawing");
+        assert!(out.contains(r#"<radialGradient id="g0""#), "{out}");
+        assert!(out.contains(r##"fill="url(#g0)""##), "{out}");
+        assert!(!out.contains("<mask"), "{out}");
+        assert!(
+            coordinates(&out).iter().all(|v| (3.9..=20.1).contains(v)),
+            "{out}"
+        );
     }
 
     #[test]
