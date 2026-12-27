@@ -1,0 +1,112 @@
+{
+  "$schema": "https://supernsh.dev/schemas/site-docs.v1.json",
+  "slug": "icons",
+  "name": "supernsh-icons",
+  "shortName": "Icons",
+  "tagline": "Iconify icons for Native Shell apps in Rust and TSX, with one Icon component and a crate per popular set.",
+  "surface": "Rust + TSX",
+  "install": {
+    "tsx": "nsh add supernsh-icons && nsh add supernsh-icons-lucide && nsh add supernsh-icons-logos",
+    "rust": "cargo add supernsh-icons supernsh-icons-lucide supernsh-icons-logos"
+  },
+  "targets": [
+    "macOS",
+    "iOS",
+    "Android",
+    "Windows",
+    "Linux",
+    "Web"
+  ],
+  "features": [
+    {
+      "title": "35 set crates",
+      "body": "Popular Iconify sets such as Lucide, Phosphor, Tabler and Material Symbols each ship as a crate."
+    },
+    {
+      "title": "Only what you name ships",
+      "body": "Icons are separate constants, so an app holds the ones it uses."
+    },
+    {
+      "title": "One component",
+      "body": "Icon is written once in Rust, and TSX imports the same one."
+    },
+    {
+      "title": "Follows your theme",
+      "body": "One color icons take the surrounding text color. Logos and flags keep their own."
+    },
+    {
+      "title": "Icon fonts",
+      "body": "The CLI builds a .ttf from the filled icons you list, with a map of code points."
+    }
+  ],
+  "examples": [
+    {
+      "label": "TSX",
+      "file": "snippets/hero.tsx",
+      "displayFile": "src/screens/icons.tsx",
+      "lang": "typescript"
+    },
+    {
+      "label": "Rust",
+      "file": "snippets/hero.rs",
+      "displayFile": "src/icons.rs",
+      "lang": "rust"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Getting Started",
+      "tab": "get-started",
+      "items": [
+        {
+          "slug": "overview",
+          "file": "overview.md",
+          "title": "Overview & Installation",
+          "lang": "both"
+        }
+      ]
+    },
+    {
+      "label": "Guides",
+      "tab": "guides",
+      "items": [
+        {
+          "slug": "guides/choosing-icons",
+          "file": "guides/choosing-icons.md",
+          "title": "Choosing Icons",
+          "lang": "both"
+        },
+        {
+          "slug": "guides/icon-fonts",
+          "file": "guides/icon-fonts.md",
+          "title": "Icon Fonts",
+          "lang": "both"
+        }
+      ]
+    },
+    {
+      "label": "Examples",
+      "tab": "examples",
+      "items": [
+        {
+          "slug": "examples/basic",
+          "file": "examples/basic.md",
+          "title": "Like Button",
+          "lang": "both"
+        }
+      ]
+    },
+    {
+      "label": "API Reference",
+      "tab": "api",
+      "items": [
+        {
+          "slug": "api/rust-and-tsx",
+          "file": "api/rust-and-tsx.md",
+          "title": "Rust, TSX & CLI API",
+          "lang": "both"
+        }
+      ]
+    }
+  ]
+}
