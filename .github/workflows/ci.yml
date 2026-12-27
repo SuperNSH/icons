@@ -72,8 +72,8 @@ jobs:
           max-size: 4GiB
           save-cache: ${{ github.ref == 'refs/heads/master' }}
           pr-comment: false
-      - run: cargo clippy -p supernsh-icons -p supernsh-icons-lucide -p supernsh-icons-logos --all-targets -- -D warnings
-      - run: cargo test -p supernsh-icons --no-fail-fast
+      - run: cargo clippy -p supernsh-icons -p supernsh-icons-lucide -p supernsh-icons-logos --all-features --all-targets -- -D warnings
+      - run: cargo test -p supernsh-icons --all-features --no-fail-fast
       - name: The Rust example, checked and tested
         working-directory: examples/rust-app
         run: |
@@ -82,11 +82,11 @@ jobs:
       # why: free Macs are scarce, so iOS shares this job instead of waiting for two more.
       - name: Check for iOS
         if: runner.os == 'macOS'
-        run: cargo clippy -p supernsh-icons -p supernsh-icons-lucide -p supernsh-icons-logos --target aarch64-apple-ios --target aarch64-apple-ios-sim -- -D warnings
+        run: cargo clippy -p supernsh-icons -p supernsh-icons-lucide -p supernsh-icons-logos --all-features --target aarch64-apple-ios --target aarch64-apple-ios-sim -- -D warnings
 
   package:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
@@ -110,6 +110,8 @@ jobs:
           echo "$HOME/.nsh/bin" >> "$GITHUB_PATH"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - run: scripts/check-nsh-add.sh
+      - name: An app with every set is type checked and bundled
+        run: scripts/check-every-set.sh
 
   sets:
     name: every set compiles
@@ -164,7 +166,7 @@ jobs:
           echo "CC_aarch64_linux_android=$bin/aarch64-linux-android24-clang" >> "$GITHUB_ENV"
           echo "AR_aarch64_linux_android=$bin/llvm-ar" >> "$GITHUB_ENV"
           echo "CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=$bin/aarch64-linux-android24-clang" >> "$GITHUB_ENV"
-      - run: cargo clippy -p supernsh-icons -p supernsh-icons-lucide -p supernsh-icons-logos --target ${{ matrix.target }} -- -D warnings
+      - run: cargo clippy -p supernsh-icons -p supernsh-icons-lucide -p supernsh-icons-logos --all-features --target ${{ matrix.target }} -- -D warnings
 
   typescript:
     runs-on: ubuntu-latest
@@ -517,7 +519,8 @@ jobs:
   publish-macos:
     name: publish the latest Apple builds
     needs: [publish, demo-macos]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    # why: without a status check function, one Mac leg with no runner skips this job and the finished ones are not published.
+    if: ${{ !cancelled() && needs.publish.result == 'success' && github.event_name == 'push' && github.ref == 'refs/heads/master' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
