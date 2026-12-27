@@ -1,3 +1,6 @@
+use std::cell::RefCell;
+use std::collections::HashMap;
+
 use nsh_core::prelude::*;
 
 use crate::motion::{Motion, is_animated};
@@ -73,7 +76,27 @@ pub(crate) fn moving(frame: String) -> Plan {
     Plan::Vector(frame)
 }
 
+const KEPT_STILLS: usize = 256;
+
+thread_local! {
+    static STILLS: RefCell<HashMap<String, Plan>> = RefCell::default();
+}
+
 pub(crate) fn frozen(markup: &str) -> Plan {
+    if let Some(plan) = STILLS.with_borrow(|kept| kept.get(markup).cloned()) {
+        return plan;
+    }
+    let plan = draw_still(markup);
+    STILLS.with_borrow_mut(|kept| {
+        if kept.len() >= KEPT_STILLS {
+            kept.clear();
+        }
+        kept.insert(markup.to_owned(), plan.clone());
+    });
+    plan
+}
+
+fn draw_still(markup: &str) -> Plan {
     let markup = white_masks(markup);
     match Motion::parse(&markup) {
         Some(motion) => moving(motion.frame(motion.still_time())),
@@ -175,6 +198,20 @@ mod tests {
 
     fn line_md(body: &str, view_box: [f32; 4]) -> Plan {
         frozen(&crate::markup(body, view_box))
+    }
+
+    #[test]
+    fn still_pictures_are_kept_by_markup_up_to_a_limit() {
+        let markup = |width: usize| {
+            line_md(
+                &format!(r#"<path d="M0 0h{width}"/>"#),
+                [0.0, 0.0, 16.0, 16.0],
+            )
+        };
+        for width in 0..KEPT_STILLS * 2 {
+            assert_eq!(markup(width), markup(width));
+            assert!(STILLS.with_borrow(HashMap::len) <= KEPT_STILLS);
+        }
     }
 
     #[test]
