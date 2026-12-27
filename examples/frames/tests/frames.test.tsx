@@ -4,7 +4,7 @@ async function start() {
   try {
     return await open("../App.tsx", { width: 360, height: 480, clock: {} });
   } catch (error) {
-    if (!String(error).includes("ERR_NSH_TEST_UNSUPPORTED")) throw error;
+    if ((error as { code?: string }).code !== "ERR_NSH_TEST_UNSUPPORTED") throw error;
     return await open("../App.tsx", { clock: {} });
   }
 }
