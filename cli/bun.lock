@@ -5,6 +5,7 @@
     "": {
       "name": "supernsh-icons-cli",
       "dependencies": {
+        "svg-pathdata": "9.0.0",
         "svg2ttf": "6.1.0",
         "svgicons2svgfont": "16.0.0",
       },

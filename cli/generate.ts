@@ -1,6 +1,8 @@
 import { Readable } from "node:stream";
-import { type IconifySet, resolveName, rustName, tsName } from "../tsx/iconify.ts";
+import { type IconifySet, resolveName, rustName } from "../tsx/iconify.ts";
 import { svgMarkup } from "../tsx/markup.ts";
+import { tsNames } from "../tools/set-crate.ts";
+import { GlyphProblem, glyphContours, pathData } from "./outline.ts";
 
 export type Lang = "ts" | "rust";
 
@@ -70,12 +72,32 @@ export function rustViewBox(viewBox: readonly number[]): string {
   return `[${viewBox.map(f32).join(", ")}]`;
 }
 
-export function iconModule(icons: Picked[], lang: Lang): string {
+export type Renamed = Record<string, Record<string, string>>;
+
+function identifiers(icons: Picked[], renamed: Renamed): Map<string, string> {
+  const out = new Map<string, string>();
+  const taken = new Map<string, string>();
+  for (const prefix of new Set(icons.map((i) => i.set))) {
+    const of = icons.filter((i) => i.set === prefix);
+    const before = new Map(Object.entries(renamed[prefix] ?? {}));
+    for (const [name, ident] of tsNames(prefix, of, before)) {
+      const id = `${prefix}:${name}`;
+      const other = taken.get(ident);
+      if (other) throw new Error(`\`${other}\` and \`${id}\` are both exported as \`${ident}\`; write them to separate files`);
+      taken.set(ident, id);
+      out.set(id, ident);
+    }
+  }
+  return out;
+}
+
+export function iconModule(icons: Picked[], lang: Lang, renamed: Renamed = {}): string {
   const sorted = [...icons].sort((a, b) => (a.id < b.id ? -1 : 1));
   if (lang === "ts") {
+    const names = identifiers(sorted, renamed);
     const body = sorted.map(
       (i) =>
-        `export const ${tsName(i.set, i.name)}: IconData = ${JSON.stringify({ set: i.set, name: i.name, body: i.body, viewBox: i.viewBox, multicolor: i.multicolor })};`,
+        `export const ${names.get(i.id)}: IconData = ${JSON.stringify({ set: i.set, name: i.name, body: i.body, viewBox: i.viewBox, multicolor: i.multicolor })};`,
     );
     return `${header(sorted)}\nimport type { IconData } from "supernsh-icons";\n\n${body.join("\n\n")}\n`;
   }
@@ -87,19 +109,35 @@ export function iconModule(icons: Picked[], lang: Lang): string {
 
 export const FIRST_CODEPOINT = 0xe000;
 
-export function fontProblem(icon: Picked): string | undefined {
-  if (icon.multicolor) return "is multicolor, and a glyph has one color";
+function outlined(icon: Picked): { d: string } | { problem: string } {
+  if (icon.multicolor) return { problem: "is multicolor, and a glyph has one color" };
   if (/stroke(-width)?="(?!none")[^"]*"/.test(icon.body) || /stroke-width/.test(icon.body)) {
-    return "is drawn with strokes, and a glyph holds filled outlines only";
+    return { problem: "is drawn with strokes, and a glyph holds filled outlines only" };
   }
-  return undefined;
+  try {
+    return { d: pathData(glyphContours(icon)) };
+  } catch (error) {
+    if (error instanceof GlyphProblem) return { problem: error.message };
+    throw error;
+  }
 }
 
-export async function buildFont(icons: Picked[], family: string): Promise<Uint8Array> {
+export function fontProblem(icon: Picked): string | undefined {
+  const result = outlined(icon);
+  return "problem" in result ? result.problem : undefined;
+}
+
+export async function buildFont(icons: Picked[], family: string, renamed: Renamed = {}): Promise<Uint8Array> {
   const sorted = [...icons].sort((a, b) => (a.id < b.id ? -1 : 1));
-  const problems = sorted.flatMap((i) => {
-    const problem = fontProblem(i);
-    return problem ? [`${i.id} ${problem}`] : [];
+  const names = identifiers(sorted, renamed);
+  const problems: string[] = [];
+  const outlines = sorted.flatMap((i) => {
+    const result = outlined(i);
+    if ("problem" in result) {
+      problems.push(`${i.id} ${result.problem}`);
+      return [];
+    }
+    return [{ icon: i, body: `<path d="${result.d || "M0 0"}"/>` }];
   });
   if (problems.length) throw new Error(`${problems.join("\n")}\nUse the SVG form for these (supernsh-icons add).`);
   const { default: svg2ttf } = await import("svg2ttf");
@@ -110,9 +148,9 @@ export async function buildFont(icons: Picked[], family: string): Promise<Uint8A
     stream.on("data", (chunk: string | Buffer) => chunks.push(typeof chunk === "string" ? chunk : chunk.toString("utf8")));
     stream.on("end", () => done(chunks.join("")));
     stream.on("error", fail);
-    sorted.forEach((icon, at) => {
-      const glyph = Readable.from([svgMarkup(icon)]) as Readable & { metadata: unknown };
-      glyph.metadata = { name: tsName(icon.set, icon.name), unicode: [String.fromCodePoint(FIRST_CODEPOINT + at)] };
+    outlines.forEach(({ icon, body }, at) => {
+      const glyph = Readable.from([svgMarkup({ body, viewBox: icon.viewBox })]) as Readable & { metadata: unknown };
+      glyph.metadata = { name: names.get(icon.id), unicode: [String.fromCodePoint(FIRST_CODEPOINT + at)] };
       stream.write(glyph);
     });
     stream.end();
@@ -121,11 +159,12 @@ export async function buildFont(icons: Picked[], family: string): Promise<Uint8A
   return new Uint8Array(ttf.buffer);
 }
 
-export function glyphModule(icons: Picked[], family: string, fontPath: string, lang: Lang): string {
+export function glyphModule(icons: Picked[], family: string, fontPath: string, lang: Lang, renamed: Renamed = {}): string {
   const sorted = [...icons].sort((a, b) => (a.id < b.id ? -1 : 1));
   if (lang === "ts") {
+    const names = identifiers(sorted, renamed);
     const body = sorted.map(
-      (i, at) => `export const ${tsName(i.set, i.name)}: GlyphData = { family, codepoint: 0x${(FIRST_CODEPOINT + at).toString(16)} };`,
+      (i, at) => `export const ${names.get(i.id)}: GlyphData = { family, codepoint: 0x${(FIRST_CODEPOINT + at).toString(16)} };`,
     );
     return `${header(sorted)}\nimport type { GlyphData } from "supernsh-icons";\nimport family from ${JSON.stringify(fontPath)};\n\n${body.join("\n\n")}\n`;
   }

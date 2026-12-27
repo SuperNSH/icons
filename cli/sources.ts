@@ -87,14 +87,17 @@ export async function loadSet(prefix: string, fetcher: Fetcher = fetchBytes): Pr
   }
   const meta = JSON.parse(new TextDecoder().decode(await fetcher(`https://registry.npmjs.org/@iconify-json/${prefix}/latest`)));
   const version: string = meta.version;
-  const cached = join(cacheDir(), `${prefix}@${version}.json`);
+  const cached = join(cacheDir(), `${prefix}@${version}+info.json`);
   if (existsSync(cached)) return { set: JSON.parse(await readFile(cached, "utf8")), source: `@iconify-json/${prefix} ${version}` };
   const files = untgz(await fetcher(meta.dist.tarball));
   const json = files.get("package/icons.json");
   if (!json) throw new Error(`@iconify-json/${prefix} ${version} has no icons.json`);
+  const set: IconifySet = JSON.parse(new TextDecoder().decode(json));
+  const info = files.get("package/info.json");
+  if (!set.info && info) set.info = JSON.parse(new TextDecoder().decode(info));
   await mkdir(dirname(cached), { recursive: true });
-  await writeFile(cached, json);
-  return { set: JSON.parse(new TextDecoder().decode(json)), source: `@iconify-json/${prefix} ${version}` };
+  await writeFile(cached, JSON.stringify(set));
+  return { set, source: `@iconify-json/${prefix} ${version}` };
 }
 
 export async function listSets(fetcher: Fetcher = fetchBytes): Promise<ManifestEntry[]> {
