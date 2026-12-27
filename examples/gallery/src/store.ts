@@ -1,5 +1,6 @@
 import { Clipboard, announce, computed, platform, signal, token, windowSize, type WebViewRef } from "nsh";
 import type { IconData } from "supernsh-icons";
+import { GalleryExport } from "gallery-export";
 import { rustConst, tsName } from "supernsh-icons/iconify";
 import { svgMarkup } from "supernsh-icons/markup";
 import { SETS, type DemoSet } from "./demo-index";
@@ -277,8 +278,27 @@ export function setDownloader(node: WebViewRef) {
   downloader = node;
 }
 
+const exporter = new GalleryExport();
+
+export function downloaded(reply: string) {
+  const { name, saved } = JSON.parse(reply) as { name: string; saved: boolean };
+  toast(saved ? `Saved ${name}` : `Could not save ${name}`);
+}
+
 export function download(name: string, text: string, mime: string, bitmap?: { size: number; quality?: number; base?: string }) {
-  downloader?.postMessage(
+  if (!isWeb) {
+    const job = { name, svg: text, size: bitmap?.size ?? 0, quality: Math.round((bitmap?.quality ?? 1) * 100), base: bitmap?.base ?? "" };
+    exporter.save(job).then(
+      (saved) => saved && toast(`Saved ${name}`),
+      () => toast(`Could not save ${name}`),
+    );
+    return;
+  }
+  if (!downloader) {
+    toast(`Could not save ${name}`);
+    return;
+  }
+  downloader.postMessage(
     JSON.stringify({
       kind: "download",
       name,

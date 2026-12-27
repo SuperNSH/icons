@@ -1,0 +1,21 @@
+[package]
+name = "gallery-export"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+nsh-core = { version = "0.11.1", features = ["svg"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+resvg = { version = "0.51.0", default-features = false }
+
+[target.'cfg(any(target_os = "ios", target_os = "android"))'.dependencies]
+nsh-share = "0.5"
+
+[dev-dependencies]
+nsh-engine = { version = "0.11.1", default-features = false }
+nsh-testing = { version = "0.11.1", default-features = false }

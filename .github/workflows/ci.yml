@@ -42,6 +42,10 @@ jobs:
       - run: cargo fmt --all -- --check
       - working-directory: examples/rust-app
         run: cargo fmt --check
+      - working-directory: examples/gallery/rust
+        run: cargo fmt --check
+      - working-directory: examples/frames/rust
+        run: cargo fmt --check
 
   rust:
     name: rust (${{ matrix.os }})
@@ -214,6 +218,12 @@ jobs:
         run: |
           node ../../cli/nsh-icons.ts gallery
           git diff --exit-code -- .
+      - name: The gallery's export module, linted and tested
+        working-directory: examples/gallery/rust
+        run: |
+          rustup component add clippy
+          cargo clippy --all-targets -- -D warnings
+          cargo test --no-fail-fast
       - name: The gallery, checked and tested
         working-directory: examples/gallery
         run: |

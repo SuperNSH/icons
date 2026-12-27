@@ -5,6 +5,8 @@ node_modules/
 *.log
 examples/gallery/src/data/
 examples/*/Cargo.lock
+examples/*/rust/Cargo.lock
+examples/*/rust/target/
 examples/*/nsh.lock
 examples/tsx-app/drawn.png
 examples/frames/*.png

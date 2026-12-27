@@ -9,6 +9,7 @@
     "webview": {}
   },
   "dependencies": {
+    "gallery-export": { "path": "rust" },
     "supernsh-icons": { "path": "../.." },
     "supernsh-icons-lucide": { "path": "../../sets/lucide" }
   },
