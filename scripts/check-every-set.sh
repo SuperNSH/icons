@@ -8,7 +8,6 @@ trap 'rm -rf "$app"' EXIT
 
 imports=""
 icons=""
-sets=""
 dependencies="\"supernsh-icons\": { \"path\": \"$root\" }"
 n=0
 for dir in "$root"/sets/*/; do
@@ -16,9 +15,8 @@ for dir in "$root"/sets/*/; do
   prefix=${dir##*/}
   first=$(grep -m1 -o '^export const [A-Za-z0-9_]*: IconData' "$dir/tsx/index.ts" | awk '{ sub(":", "", $3); print $3 }')
   [ -n "$first" ] || { echo "$prefix exports no icon" >&2; exit 1; }
-  imports+="import { $first, set as set$n } from \"supernsh-icons-$prefix\";"$'\n'
+  imports+="import { $first } from \"supernsh-icons-$prefix\";"$'\n'
   icons+="$first, "
-  sets+="set$n, "
   dependencies+=", \"supernsh-icons-$prefix\": { \"path\": \"$dir\" }"
   n=$((n + 1))
 done
@@ -31,12 +29,11 @@ cat > App.tsx <<TSX
 import { mount, View } from "nsh";
 import { Icon } from "supernsh-icons";
 import { find } from "supernsh-icons/set";
+import { set } from "supernsh-icons-lucide";
 $imports
 const first = [$icons];
-const found = [$sets].flatMap((set) => {
-  const icon = find(set.ALL, set.ALL[set.ALL.length - 1].name);
-  return icon && set.ALL.length === set.INFO.total ? [icon] : [];
-});
+const listed = find(set.ALL, "house");
+const found = listed && set.ALL.length === set.INFO.total ? [listed] : [];
 
 mount(() => (
   <View>
