@@ -108,7 +108,7 @@ test("the studio composes the export: shape, padding and fill retile the preview
 });
 
 test("the studio picks a raster format, sizes it, and hands the file to the downloader", async () => {
-  const app = await open("../App.tsx", { width: 1400, height: 900, platform: "web" });
+  const app = await open("../App.tsx", { width: 1400, height: 900, platform: "web", clock: {} });
   await app.waitFor("id:card-lucide");
   await app.press("id:card-lucide");
   await app.type("id:search", "house");
@@ -130,7 +130,7 @@ test("the studio picks a raster format, sizes it, and hands the file to the down
 });
 
 test("off the web the studio writes the file itself, and says when it could not", async () => {
-  const app = await open("../App.tsx", { width: 1400, height: 900, platform: "linux" });
+  const app = await open("../App.tsx", { width: 1400, height: 900, platform: "linux", clock: {} });
   await app.waitFor("id:card-lucide");
   await app.press("id:card-lucide");
   await app.type("id:search", "house");
