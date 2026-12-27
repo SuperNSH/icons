@@ -1,3 +1,7 @@
+#[cfg(not(target_arch = "wasm32"))]
+mod bake;
+mod draw;
+mod motion;
 pub mod ui;
 
 use nsh_core::element::ImageSrc;
@@ -48,7 +52,12 @@ pub fn find(icons: &[Icon], name: &str) -> Option<Icon> {
 }
 
 pub fn icon(icon: Icon) -> Svg {
-    svg(ImageSrc::svg_markup(&icon.markup()))
+    let markup = icon.markup();
+    if !draw::moves(&markup) {
+        return svg(ImageSrc::svg_markup(draw::frozen(&markup).markup()));
+    }
+    let shown = draw::frames(move || markup.clone(), || true);
+    svg(move || ImageSrc::svg_markup(shown.with(|plan| plan.markup().to_owned()).as_str()))
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
