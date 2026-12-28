@@ -4,6 +4,6 @@
     "supernsh-icons-codicon": "tsx/index.ts"
   },
   "dependencies": {
-    "supernsh-icons": "^0.6.0"
+    "supernsh-icons": "^0.7.0"
   }
 }
