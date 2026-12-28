@@ -278,6 +278,23 @@ jobs:
           udid=$(xcrun simctl list devices available -j | jq -er '[.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))] | last | .udid')
           xcrun simctl boot "$udid"
           xcrun simctl bootstatus "$udid"
+      - name: Draw the frames with Windows animations off
+        if: matrix.target == 'windows'
+        shell: pwsh
+        working-directory: examples/frames
+        run: |
+          ../../scripts/windows-animations.ps1 show
+          ../../scripts/windows-animations.ps1 off
+          nsh test --target windows tests/frames.test.tsx
+      - name: Check that the icons stand still
+        if: matrix.target == 'windows'
+        shell: bash
+        working-directory: examples/frames
+        run: python ../../scripts/check-frames.py . --still
+      - name: Turn Windows animations on
+        if: matrix.target == 'windows'
+        shell: pwsh
+        run: scripts/windows-animations.ps1 on
       - name: Draw the frames
         if: matrix.target != 'linux'
         working-directory: examples/frames

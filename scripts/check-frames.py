@@ -85,7 +85,7 @@ def differs(a, b):
     return total / (len(a) * len(a[0]))
 
 
-def main(folder):
+def main(folder, still):
     start, mid, end = (Frame(Path(folder) / f"frame-{name}.png") for name in ("start", "mid", "end"))
     failures = []
 
@@ -107,21 +107,28 @@ def main(folder):
     tinted("radix-icons:panel-bottom", 3, 1, 0.05, 0.7)
     tinted("Rust icon(line-md:beer)", 0, 2, 0.05, 0.6)
 
-    home = coverage(end.cell(0, 0))
-    first = coverage(start.cell(0, 0))
-    check(first < 0.6 * home, f"line-md:home draws itself in: {first:.3f} at the start, {home:.3f} at the end")
-    half = differs(mid.cell(0, 0), end.cell(0, 0))
-    check(half > 0.02, f"line-md:home is part drawn half way: {half:.3f} of pixels differ from the end")
+    def changed(column, row):
+        cells = [frame.cell(column, row) for frame in (start, mid, end)]
+        return max(differs(cells[0], cells[1]), differs(cells[1], cells[2]), differs(cells[0], cells[2]))
+
+    if still:
+        for name, column, row in (("line-md:home", 0, 0), ("line-md:menu", 1, 0), ("line-md:beer", 2, 0), ("line-md:check-all", 3, 0), ("svg-spinners:pulse", 1, 1)):
+            share = changed(column, row)
+            check(share < 0.002, f"{name} stands still: {share:.3f} of pixels changed between frames")
+    else:
+        home = coverage(end.cell(0, 0))
+        first = coverage(start.cell(0, 0))
+        check(first < 0.6 * home, f"line-md:home draws itself in: {first:.3f} at the start, {home:.3f} at the end")
+        half = differs(mid.cell(0, 0), end.cell(0, 0))
+        check(half > 0.02, f"line-md:home is part drawn half way: {half:.3f} of pixels differ from the end")
+        moved = changed(1, 1)
+        check(moved > 0.02, f"svg-spinners:pulse moves: {moved:.3f} of pixels changed between frames")
 
     flag = end.cell(0, 1)
     side = len(flag)
     corner, center = flag[2][2], flag[side // 2][side // 2]
     check(min(corner) > 235, f"circle-flags:jp is round: corner pixel {corner}")
     check(center[0] > 170 and center[1] < 60, f"circle-flags:jp keeps its colors: center pixel {center}")
-
-    pulses = [frame.cell(1, 1) for frame in (start, mid, end)]
-    moved = max(differs(pulses[0], pulses[1]), differs(pulses[1], pulses[2]))
-    check(moved > 0.02, f"svg-spinners:pulse moves: {moved:.3f} of pixels changed between frames")
 
     gradient = end.cell(2, 1)
     soft = [p for line in gradient for p in line if 255 - min(p) > 30]
@@ -132,4 +139,4 @@ def main(folder):
         sys.exit(f"{len(failures)} checks failed")
 
 
-main(sys.argv[1])
+main(sys.argv[1], "--still" in sys.argv[2:])
