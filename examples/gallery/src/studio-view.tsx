@@ -1,4 +1,4 @@
-import { Image, Scroll, Text, View, computed, windowSize, type JSX } from "nsh";
+import { Image, Scroll, Text, View, computed, platform, windowSize, type JSX } from "nsh";
 import { Input } from "nsh/base";
 import { Icon, type IconData } from "supernsh-icons";
 import { lucideDownload, lucideX } from "supernsh-icons-lucide";
@@ -275,13 +275,11 @@ export function Studio() {
                 )}
               </If>
               <View class="flex-row items-center gap-3 border-t border-border px-4 py-3">
-                <Text class="min-w-0 flex-1 text-xs text-muted-foreground">{isWeb ? "The file is this preview, byte for byte." : "Saving files needs the web build."}</Text>
-                <If when={isWeb}>
-                  <Button testID="studio-download" variant="primary" onPress={() => runExport(icon)}>
-                    <Icon icon={lucideDownload} size={16} />
-                    <Text>{downloadLabel()}</Text>
-                  </Button>
-                </If>
+                <Text class="min-w-0 flex-1 text-xs text-muted-foreground">{isWeb ? "The file is this preview, byte for byte." : platform.desktop ? "Saves the preview as a file." : "Opens the share sheet with the file."}</Text>
+                <Button testID="studio-download" variant="primary" onPress={() => runExport(icon)}>
+                  <Icon icon={lucideDownload} size={16} />
+                  <Text>{downloadLabel()}</Text>
+                </Button>
               </View>
             </View>
           </View>

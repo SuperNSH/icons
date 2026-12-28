@@ -1,3 +1,9 @@
+#[cfg(not(target_arch = "wasm32"))]
+mod bake;
+mod draw;
+#[cfg(feature = "iconify")]
+pub mod iconify;
+mod motion;
 pub mod ui;
 
 use nsh_core::element::ImageSrc;
@@ -30,6 +36,22 @@ impl Icon {
     }
 }
 
+pub fn svg_markup(icon: &Icon) -> String {
+    icon.markup()
+}
+
+pub fn svg_data_uri(icon: &Icon) -> String {
+    let mut uri = String::from("data:image/svg+xml,");
+    for byte in icon.markup().bytes() {
+        if byte.is_ascii_alphanumeric() || b"-_.!~*'()".contains(&byte) {
+            uri.push(char::from(byte));
+        } else {
+            uri.push_str(&format!("%{byte:02X}"));
+        }
+    }
+    uri
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct IconSet {
     pub prefix: &'static str,
@@ -47,8 +69,19 @@ pub fn find(icons: &[Icon], name: &str) -> Option<Icon> {
         .map(|at| icons[at])
 }
 
+#[doc(hidden)]
+pub fn still_picture(icon: &Icon) -> (String, bool) {
+    let plan = draw::frozen(&icon.markup());
+    (plan.markup().to_owned(), plan.is_bitmap())
+}
+
 pub fn icon(icon: Icon) -> Svg {
-    svg(ImageSrc::svg_markup(&icon.markup()))
+    let markup = icon.markup();
+    if !draw::moves(&markup) {
+        return svg(ImageSrc::svg_markup(draw::element(&markup).markup()));
+    }
+    let shown = draw::frames(move || markup.clone(), || true);
+    svg(move || ImageSrc::svg_markup(shown.with(|plan| plan.markup().to_owned()).as_str()))
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

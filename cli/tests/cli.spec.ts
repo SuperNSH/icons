@@ -1,13 +1,17 @@
 import { describe, expect, test } from "bun:test";
-import { mkdtemp, readFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { existsSync } from "node:fs";
+import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { type IconifySet, resolveAll, rustName, tsName } from "../../tsx/iconify.ts";
+import { find } from "../../tsx/set.ts";
 import { dataIndex, dataModule, demoIndex, demoSet } from "../gallery.ts";
-import { buildFont, fontProblem, glyphModule, iconModule, idsIn, parseId, pick, rustString } from "../generate.ts";
+import { buildFont, fontProblem, glyphModule, iconModule, idsIn, parseId, type Picked, pick, rustString } from "../generate.ts";
+import { glyphContours, signedArea } from "../outline.ts";
 import { main } from "../nsh-icons.ts";
-import { exportsIn, loadSet, type ManifestEntry } from "../sources.ts";
+import { exportsIn, loadSet, type ManifestEntry, renamedExports } from "../sources.ts";
 import { rustModule, type SetMeta, tsModule, tsNames } from "../../tools/set-crate.ts";
 
 const fixtures = join(import.meta.dir, "fixtures");
@@ -62,6 +66,8 @@ describe("set crates", () => {
     const rust = rustModule(meta, icons);
     expect(exportsIn(ts).map((e) => e.icon.name)).toEqual(icons.map((i) => i.name));
     expect(ts).toContain('export const fixtureWide: IconData = {"set":"fixture","name":"wide"');
+    expect(ts).toContain(`INFO: {"prefix":"fixture","name":"Fixture","license":"MIT","author":"Ada","multicolor":false,"total":${icons.length}},`);
+    expect(ts).toContain(`ALL: [${icons.map((i) => tsNames("fixture", icons, new Map()).get(i.name)).join(", ")}],`);
     expect(rust).toContain("pub const I_1K: Icon = Icon {");
     expect(rust).toContain(`total: ${icons.length} }`);
     expect(rust.match(/super::/g)).toHaveLength(icons.length);
@@ -102,7 +108,110 @@ describe("fonts", () => {
   });
 });
 
-function tgz(path: string, body: string): Uint8Array {
+const made = (body: string): Picked => ({ id: "made:up", set: "made", name: "up", body, viewBox: [0, 0, 24, 24], multicolor: false, setName: "made", license: "MIT", source: "test" });
+
+const directions = (icon: Picked) => glyphContours(icon).map((contour) => Math.sign(signedArea(contour)));
+
+describe("glyph outlines", () => {
+  test("an even-odd hole is wound the other way, so it stays a hole", () => {
+    const ring = made('<path fill-rule="evenodd" d="M2 2h20v20H2z M8 8h8v8H8z"/>');
+    expect(directions(ring)).toEqual([1, -1]);
+  });
+
+  test("a bundled even-odd icon keeps its check mark", async () => {
+    const { set, source } = await loadSet("heroicons");
+    const icon = pick(set, "check-circle-20-solid", source);
+    expect(icon.body).toContain("evenodd");
+    const found = directions(icon);
+    expect(found).toContain(1);
+    expect(found).toContain(-1);
+  });
+
+  test("two shapes are wound alike, so where they overlap stays filled", () => {
+    const two = made('<path d="M2 2h10v10H2z"/><path d="M6 6v10h10V6z"/>');
+    expect(directions(two)).toEqual([1, 1]);
+  });
+
+  test("shapes, transforms and uses become outlines", () => {
+    const body = '<defs><rect id="r" width="4" height="4"/></defs><circle cx="12" cy="12" r="3"/><g transform="translate(2 2)"><use href="#r" x="1"/></g>';
+    const contours = glyphContours(made(body));
+    expect(contours).toHaveLength(2);
+    expect(contours[1].start).toEqual([3, 2]);
+  });
+
+  test("a clip path around the whole box is left out, and is not painted", () => {
+    const body = '<g clip-path="url(#c)"><path d="M2 2h4v4H2z"/></g><defs><clipPath id="c"><path fill="#fff" d="M0 0h24v24H0z"/></clipPath></defs>';
+    expect(glyphContours(made(body))).toHaveLength(1);
+  });
+
+  test("what a glyph cannot hold is refused by name", () => {
+    const refused: [string, string][] = [
+      ['<path opacity=".2" d="M0 0h4v4z"/>', "opacity"],
+      ['<mask id="m"/><path mask="url(#m)" d="M0 0h4v4z"/>', "mask"],
+      ['<path fill="url(#g)" d="M0 0h4v4z"/>', "gradient"],
+      ['<circle r="4"><animate attributeName="r" to="0" dur="1s"/></circle>', "animated"],
+      ['<g clip-path="url(#c)"><path d="M0 0h24v24z"/></g><clipPath id="c"><path d="M0 0h4v4z"/></clipPath>', "clipped"],
+    ];
+    for (const [body, reason] of refused) expect(fontProblem(made(body))).toContain(reason);
+  });
+
+  test("a font of refused icons names each one and why", async () => {
+    await expect(buildFont([made('<path opacity=".5" d="M0 0h4v4z"/>')], "T")).rejects.toThrow("made:up uses opacity");
+  });
+});
+
+describe("export names", () => {
+  test("add names icons as the set's crate does", async () => {
+    const { set, source } = await loadSet("lucide");
+    const icons = [pick(set, "arrow-down-01", source), pick(set, "arrow-down-0-1", source)];
+    const module = iconModule(icons, "ts", { lucide: await renamedExports("lucide") });
+    expect(module).toContain("export const lucide_arrow_down_01: IconData");
+    expect(module).toContain("export const lucideArrowDown01: IconData");
+    const crate = await readFile(join(import.meta.dir, "../../sets/lucide/tsx/index.ts"), "utf8");
+    for (const line of module.split("\n").filter((l) => l.startsWith("export const"))) {
+      expect(crate).toContain(line.slice(0, line.indexOf("{")));
+    }
+  });
+});
+
+describe("set lookup", () => {
+  test("find takes the whole name from a sorted list", () => {
+    const icons = ["a", "a-1", "b", "heart"].map((name) => ({ name }));
+    expect(icons.map((icon) => find(icons, icon.name))).toEqual(icons);
+    expect(find(icons, "c")).toBeUndefined();
+    expect(find(icons, "zz")).toBeUndefined();
+    expect(find([], "a")).toBeUndefined();
+  });
+});
+
+describe("a file the CLI did not write", () => {
+  test("is not replaced by add or font", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "nsh-icons-"));
+    const out = join(dir, "icons.ts");
+    await writeFile(out, "export const mine = 1;\n");
+    await expect(main(["add", "lucide:heart", "--out", out])).rejects.toThrow("not replaced");
+    const font = join(dir, "icons.ttf");
+    await expect(main(["font", "ph:star-fill", "--out", font, "--map", out])).rejects.toThrow("not replaced");
+    expect(await readFile(out, "utf8")).toBe("export const mine = 1;\n");
+    expect(existsSync(font)).toBe(false);
+    await writeFile(font, "mine");
+    await expect(main(["font", "ph:star-fill", "--out", font, "--map", join(dir, "map.ts")])).rejects.toThrow("not replaced");
+    expect(await readFile(font, "utf8")).toBe("mine");
+  });
+});
+
+function tgz(files: Record<string, string>): Uint8Array {
+  const entries = Object.entries(files).map(([path, body]) => tarEntry(path, body));
+  const tar = new Uint8Array(entries.reduce((n, e) => n + e.length, 0) + 1024);
+  let at = 0;
+  for (const entry of entries) {
+    tar.set(entry, at);
+    at += entry.length;
+  }
+  return gzipSync(tar);
+}
+
+function tarEntry(path: string, body: string): Uint8Array {
   const data = new TextEncoder().encode(body);
   const header = new Uint8Array(512);
   const put = (at: number, text: string) => header.set(new TextEncoder().encode(text), at);
@@ -114,12 +223,10 @@ function tgz(path: string, body: string): Uint8Array {
   put(148, "        ");
   const sum = header.reduce((n, b) => n + b, 0);
   put(148, `${sum.toString(8).padStart(6, "0")}\0 `);
-  const padded = new Uint8Array(Math.ceil(data.length / 512) * 512);
-  padded.set(data);
-  const tar = new Uint8Array(512 + padded.length + 1024);
-  tar.set(header);
-  tar.set(padded, 512);
-  return gzipSync(tar);
+  const entry = new Uint8Array(512 + Math.ceil(data.length / 512) * 512);
+  entry.set(header);
+  entry.set(data, 512);
+  return entry;
 }
 
 describe("sources", () => {
@@ -136,16 +243,31 @@ describe("sources", () => {
     process.env.XDG_CACHE_HOME = await mkdtemp(join(tmpdir(), "nsh-icons-"));
     const icons = JSON.stringify({ prefix: "made-up", icons: { dot: { body: "<circle r=\"1\"/>" } } });
     const asked: string[] = [];
+    const tarball = tgz({ "package/icons.json": icons, "package/info.json": JSON.stringify({ name: "Made Up", palette: true, license: { spdx: "MIT" } }) });
+    const integrity = `sha512-${createHash("sha512").update(tarball).digest("base64")}`;
     const fetcher = async (url: string) => {
       asked.push(url);
-      if (url.endsWith("/latest")) return new TextEncoder().encode(JSON.stringify({ version: "1.0.0", dist: { tarball: "https://x/made-up.tgz" } }));
-      return tgz("package/icons.json", icons);
+      if (url.endsWith("/latest")) return new TextEncoder().encode(JSON.stringify({ version: "1.0.0", dist: { tarball: "https://x/made-up.tgz", integrity } }));
+      return tarball;
     };
     const first = await loadSet("made-up", fetcher);
     expect(first.source).toBe("@iconify-json/made-up 1.0.0");
     expect(first.set.icons.dot.body).toBe('<circle r="1"/>');
-    await loadSet("made-up", fetcher);
+    const again = await loadSet("made-up", fetcher);
+    for (const loaded of [first, again]) {
+      const dot = pick(loaded.set, "dot", loaded.source);
+      expect([dot.multicolor, dot.license, dot.setName]).toEqual([true, "MIT", "Made Up"]);
+    }
     expect(asked.filter((u) => u.endsWith(".tgz"))).toHaveLength(1);
+  });
+
+  test("a download that does not match the registry's hash is refused and not kept", async () => {
+    process.env.XDG_CACHE_HOME = await mkdtemp(join(tmpdir(), "nsh-icons-"));
+    const meta = { version: "1.0.0", dist: { tarball: "https://x/made-up.tgz", integrity: "sha512-AAAA" } };
+    const fetcher = async (url: string) =>
+      url.endsWith("/latest") ? new TextEncoder().encode(JSON.stringify(meta)) : tgz({ "package/icons.json": "{}" });
+    for (let attempt = 0; attempt < 2; attempt++) await expect(loadSet("made-up", fetcher)).rejects.toThrow("does not match the registry's sha512");
+    expect(existsSync(join(process.env.XDG_CACHE_HOME, "supernsh-icons"))).toBe(false);
   });
 });
 

@@ -31,6 +31,7 @@ import {
   copy,
   currentSet,
   customColor,
+  downloaded,
   exactCopies,
   hasQuery,
   homeColumns,
@@ -101,8 +102,10 @@ addEventListener("message", (event) => {
   let job = null;
   try { job = JSON.parse(String(event.data)); } catch { return; }
   if (!job || job.kind !== "download") return;
+  const reply = (saved) => window.nsh.postMessage(JSON.stringify({ name: job.name, saved }));
   if (!job.width) {
     save(new Blob([job.text], { type: job.mime }), job.name);
+    reply(true);
     return;
   }
   const source = URL.createObjectURL(new Blob([job.text], { type: "image/svg+xml" }));
@@ -120,9 +123,13 @@ addEventListener("message", (event) => {
     URL.revokeObjectURL(source);
     canvas.toBlob((blob) => {
       if (blob) save(blob, job.name);
+      reply(!!blob);
     }, job.mime, job.quality);
   };
-  image.onerror = () => URL.revokeObjectURL(source);
+  image.onerror = () => {
+    URL.revokeObjectURL(source);
+    reply(false);
+  };
   image.src = source;
 });
 </script></body></html>`;
@@ -680,7 +687,7 @@ function App() {
   });
   return (
     <View class="flex-1 flex-row bg-background pt-[env(safe-area-inset-top)] text-foreground">
-      {isWeb ? <WebView ref={(node) => setDownloader(node)} html={DOWNLOADER} class="pointer-events-none absolute bottom-0 right-0 h-px w-px opacity-0" /> : <View />}
+      {isWeb ? <WebView ref={(node) => setDownloader(node)} html={DOWNLOADER} onMessage={(event) => downloaded(event.data)} class="pointer-events-none absolute bottom-0 right-0 h-px w-px opacity-0" /> : <View />}
       <If when={narrow()} else={<Sidebar />}>
         {() => <If when={isSidebarOpen()} else={<View />}>{() => <SidebarSheet />}</If>}
       </If>

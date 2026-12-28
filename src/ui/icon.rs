@@ -1,6 +1,8 @@
 use nsh_core::element::ImageSrc;
 use nsh_core::prelude::*;
 
+use crate::draw::{Plan, frames};
+
 /// SVG icon payload passed from TSX or Rust to [`Icon`].
 #[derive(Debug, Clone, Default, PartialEq, JsObject)]
 pub struct IconData {
@@ -17,14 +19,8 @@ pub struct IconData {
 }
 
 impl IconData {
-    fn needs_image(&self) -> bool {
-        ["<mask", "<filter", "<pattern"]
-            .iter()
-            .any(|tag| self.body.contains(tag))
-    }
-
-    fn src(&self) -> ImageSrc {
-        ImageSrc::svg_markup(&crate::markup(&self.body, self.view_box()))
+    fn markup(&self) -> String {
+        crate::markup(&self.body, self.view_box())
     }
 
     fn view_box(&self) -> [f32; 4] {
@@ -59,6 +55,10 @@ pub struct IconProps {
     pub color: Prop<Option<Hsla>>,
     /// Accessibility label; omit for decorative icons.
     pub label: Prop<Option<SharedString>>,
+    /// Plays an animated icon; false shows one still frame, as the system's
+    /// reduced motion setting does.
+    #[prop(default = true)]
+    pub animate: Prop<bool>,
 }
 
 /// Renders an SVG icon at the given size and optional tint color.
@@ -69,7 +69,12 @@ pub fn Icon(props: IconProps) -> impl IntoElement {
         size,
         color,
         label,
+        animate,
     } = props;
+    let shown = frames(
+        move || icon.with(|icon| icon.markup()),
+        move || animate.get(),
+    );
     view()
         .w(move || {
             let [_, _, width, height] = icon.with(|icon| icon.view_box());
@@ -87,9 +92,9 @@ pub fn Icon(props: IconProps) -> impl IntoElement {
         .label(move || label.get().unwrap_or_default())
         .child(
             when(
-                move || icon.with(|icon| icon.needs_image()),
+                move || shown.with(Plan::is_bitmap),
                 move || {
-                    image(move || icon.with(|icon| icon.src()))
+                    image(move || shown.with(|plan| ImageSrc::svg_markup(plan.markup())))
                         .size_full()
                         .style_with(move |style| {
                             let tint = match color.get() {
@@ -105,7 +110,7 @@ pub fn Icon(props: IconProps) -> impl IntoElement {
                 },
             )
             .otherwise(move || {
-                svg(move || icon.with(|icon| icon.src()))
+                svg(move || shown.with(|plan| ImageSrc::svg_markup(plan.markup())))
                     .size_full()
                     .style_with(move |style| match color.get() {
                         Some(color) => style.text_color(color),
@@ -118,21 +123,31 @@ pub fn Icon(props: IconProps) -> impl IntoElement {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::draw::still;
 
     fn with_body(body: &'static str) -> IconData {
         IconData {
             body: body.into(),
+            view_box: vec![0.0, 0.0, 16.0, 16.0],
             ..IconData::default()
         }
     }
 
+    fn is_bitmap(body: &'static str) -> bool {
+        still(with_body(body).markup()).is_bitmap()
+    }
+
     #[test]
-    fn only_what_the_svg_element_leaves_out_is_an_image() {
-        assert!(with_body(r#"<mask id="m"/><g mask="url(#m)"/>"#).needs_image());
-        assert!(with_body(r#"<filter id="f"/>"#).needs_image());
-        assert!(with_body(r#"<pattern id="p"/>"#).needs_image());
-        assert!(!with_body(r#"<path fill="currentColor"/>"#).needs_image());
-        assert!(!with_body(r#"<linearGradient id="g"/>"#).needs_image());
+    fn only_what_cannot_be_vectors_is_an_image() {
+        assert!(is_bitmap(
+            r#"<filter id="f"><feGaussianBlur stdDeviation="1"/></filter><path filter="url(#f)" d="M0 0h8v8z"/>"#
+        ));
+        assert!(is_bitmap(r#"<pattern id="p"/>"#));
+        assert!(!is_bitmap(
+            r##"<mask id="m"><path fill="#fff" d="M0 0h8v8z"/></mask><path mask="url(#m)" d="M0 0h16v16z"/>"##
+        ));
+        assert!(!is_bitmap(r#"<path fill="currentColor"/>"#));
+        assert!(!is_bitmap(r#"<linearGradient id="g"/>"#));
     }
 
     #[test]

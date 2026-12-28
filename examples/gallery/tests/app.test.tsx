@@ -108,7 +108,7 @@ test("the studio composes the export: shape, padding and fill retile the preview
 });
 
 test("the studio picks a raster format, sizes it, and hands the file to the downloader", async () => {
-  const app = await open("../App.tsx", { width: 1400, height: 900, platform: "web" });
+  const app = await open("../App.tsx", { width: 1400, height: 900, platform: "web", clock: {} });
   await app.waitFor("id:card-lucide");
   await app.press("id:card-lucide");
   await app.type("id:search", "house");
@@ -127,4 +127,17 @@ test("the studio picks a raster format, sizes it, and hands the file to the down
   await app.press("id:studio-format-svg");
   await app.press("id:studio-download");
   await app.waitFor("text:Saving lucide-house.svg");
+});
+
+test("off the web the studio writes the file itself, and says when it could not", async () => {
+  const app = await open("../App.tsx", { width: 1400, height: 900, platform: "linux", clock: {} });
+  await app.waitFor("id:card-lucide");
+  await app.press("id:card-lucide");
+  await app.type("id:search", "house");
+  await app.waitFor("id:tile-lucide-house");
+  await app.press("id:tile-lucide-house");
+  await app.press("id:action-export");
+  await app.waitFor("id:studio-preview");
+  await app.press("id:studio-download");
+  await app.waitFor("text:Could not save lucide-house.svg");
 });

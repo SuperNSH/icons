@@ -5,7 +5,7 @@ import { dirname, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { resolveAll } from "../tsx/iconify.ts";
 import { DEMO_FONT_IDS, dataModule, dataIndex, demoIndex, demoSet, type DemoSet } from "./gallery.ts";
-import { buildFont, glyphModule, iconModule, idsIn, type Lang, parseId, type Picked, pick } from "./generate.ts";
+import { buildFont, glyphModule, iconModule, idsIn, type Lang, parseId, type Picked, pick, type Renamed } from "./generate.ts";
 import { bundledManifest, listSets, loadSet, renamedExports } from "./sources.ts";
 
 const USAGE = `supernsh-icons: icons from every Iconify set, for NSH apps
@@ -37,6 +37,22 @@ async function pickAll(ids: string[]): Promise<Picked[]> {
     for (const name of names) picked.push(pick(set, name, source));
   }
   return picked;
+}
+
+async function renamedIn(icons: Picked[]): Promise<Renamed> {
+  const out: Renamed = {};
+  for (const prefix of new Set(icons.map((i) => i.set))) out[prefix] = await renamedExports(prefix);
+  return out;
+}
+
+async function idsOfGenerated(path: string): Promise<string[]> {
+  if (!existsSync(path)) return [];
+  const text = await readFile(path, "utf8");
+  const ids = idsIn(text);
+  if (!ids.length && text.trim()) {
+    throw new Error(`${relative(process.cwd(), path)} was not written by supernsh-icons, so it is not replaced; delete it or name another file`);
+  }
+  return ids;
 }
 
 async function write(path: string, data: string | Uint8Array) {
@@ -76,10 +92,10 @@ export async function main(argv: string[]): Promise<number> {
   switch (command) {
     case "add": {
       const out = resolve(values.out ?? `src/icons.${ext}`);
-      const existing = existsSync(out) ? idsIn(await readFile(out, "utf8")) : [];
+      const existing = await idsOfGenerated(out);
       if (!rest.length && !existing.length) throw new Error("name at least one icon: supernsh-icons add lucide:heart");
       const icons = await pickAll([...existing, ...rest]);
-      await write(out, iconModule(icons, lang));
+      await write(out, iconModule(icons, lang, await renamedIn(icons)));
       console.log(`${relative(process.cwd(), out)}: ${icons.length} icons`);
       return 0;
     }
@@ -87,11 +103,15 @@ export async function main(argv: string[]): Promise<number> {
       if (!values.out) throw new Error("--out names the font file, such as assets/icons.ttf");
       const out = resolve(values.out);
       const map = resolve(values.map ?? `src/icon-font.${ext}`);
-      const existing = existsSync(map) ? idsIn(await readFile(map, "utf8")) : [];
+      const existing = await idsOfGenerated(map);
+      if (!existing.length && existsSync(out)) {
+        throw new Error(`${relative(process.cwd(), out)} exists and ${relative(process.cwd(), map)} does not list its glyphs, so it is not replaced; delete it or name another file`);
+      }
       const icons = await pickAll([...existing, ...rest]);
       if (!icons.length) throw new Error("name at least one icon: supernsh-icons font ph:star-fill --out assets/icons.ttf");
-      await write(out, await buildFont(icons, values.family!));
-      await write(map, glyphModule(icons, values.family!, importPath(map, out), lang));
+      const renamed = await renamedIn(icons);
+      await write(out, await buildFont(icons, values.family!, renamed));
+      await write(map, glyphModule(icons, values.family!, importPath(map, out), lang, renamed));
       console.log(`${relative(process.cwd(), out)} and ${relative(process.cwd(), map)}: ${icons.length} glyphs`);
       return 0;
     }
@@ -121,8 +141,9 @@ export async function main(argv: string[]): Promise<number> {
       const fontOut = resolve(out, "assets/icons.ttf");
       const map = resolve(out, "src/icon-font.ts");
       const icons = await pickAll(DEMO_FONT_IDS);
-      await write(fontOut, await buildFont(icons, values.family!));
-      await write(map, glyphModule(icons, values.family!, importPath(map, fontOut), "ts"));
+      const renamed = await renamedIn(icons);
+      await write(fontOut, await buildFont(icons, values.family!, renamed));
+      await write(map, glyphModule(icons, values.family!, importPath(map, fontOut), "ts", renamed));
       console.log(`${relative(process.cwd(), out)}: ${demo.length} sets, ${demo.reduce((total, set) => total + set.names.length, 0)} icons, ${icons.length} glyphs`);
       return 0;
     }

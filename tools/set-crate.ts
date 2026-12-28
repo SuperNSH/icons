@@ -34,9 +34,16 @@ export function tsModule(set: SetMeta, icons: Resolved[], names: Map<string, str
   const lines = icons.map(
     (i) => `export const ${names.get(i.name)}: IconData = ${JSON.stringify({ set: set.prefix, name: i.name, body: i.body, viewBox: i.viewBox, multicolor: set.multicolor })};`,
   );
+  const info = { prefix: set.prefix, name: set.name, license: set.license, author: set.author, multicolor: set.multicolor, total: icons.length };
   return `import type { IconData } from "supernsh-icons";
+import type { IconSet } from "supernsh-icons/set";
 
 ${lines.join("\n")}
+
+export const set: { INFO: IconSet; ALL: readonly IconData[] } = {
+  INFO: ${JSON.stringify(info)},
+  ALL: [${icons.map((i) => names.get(i.name)).join(", ")}],
+};
 `;
 }
 
