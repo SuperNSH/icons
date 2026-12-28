@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.7.0] - 2026-12-28
+
+- Animated icons play on every native platform. `Icon` has a new `animate` prop, and reduced motion shows one still frame.
+- Rust `icon()` draws masked icons and animates. Masked icons and `currentColor` gradients take the text color on native platforms.
+- New in TSX: `supernsh-icons/set` (`IconSet`, `find`), and `set.INFO` and `set.ALL` in every set.
+- New in Rust: `svg_markup`, `svg_data_uri` and the `iconify` feature.
+- CLI: `add` and `font` read set info, so multicolor and license are right for sets fetched from npm. They check an npm download against the registry's sha512 and no longer replace files they did not write.
+- CLI: `font` refuses icons with masks, opacity, gradients, filters, animation or clipping, and winds holes correctly. Export names match the names in the set crates.
+- The gallery's Download button works on desktop and mobile. The save dialog was tested without a window only, and the phone share sheet was not tested.
+- The two `svg-spinners:gooey-balls` icons are drawn without their goo filter.
+- The macOS and iOS simulator drawing checks passed locally on 2026-12-28 while GitHub's macOS runners were busy.
+
 ## [0.6.0] - 2026-12-27
 
 - Require NSH 0.11.1.
