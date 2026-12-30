@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.7.1] - 2026-12-30
+
+- Require NSH 0.12.0.
+
 ## [0.7.0] - 2026-12-28
 
 - Animated icons play on every native platform. `Icon` has a new `animate` prop, and reduced motion shows one still frame.
