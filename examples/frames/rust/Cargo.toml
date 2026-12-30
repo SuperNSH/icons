@@ -7,6 +7,6 @@ publish = false
 [workspace]
 
 [dependencies]
-nsh-core = "0.11.1"
+nsh-core = "0.12.0"
 supernsh-icons = { path = "../../.." }
 supernsh-icons-line-md = { path = "../../../sets/line-md" }

@@ -23,7 +23,7 @@ authors = ["hmziqrs"]
 
 [workspace.dependencies]
 supernsh-icons = { path = ".", version = "0.7.0" }
-nsh-core = "0.11.1"
+nsh-core = "0.12.0"
 
 [lib]
 name = "supernsh_icons"
@@ -43,8 +43,8 @@ iconify = ["dep:serde", "dep:serde_json"]
 
 [dev-dependencies]
 nsh-core = { workspace = true, features = ["declarations"] }
-nsh-engine = { version = "0.11.1", default-features = false }
-nsh-testing = { version = "0.11.1", default-features = false }
+nsh-engine = { version = "0.12.0", default-features = false }
+nsh-testing = { version = "0.12.0", default-features = false }
 supernsh-icons-line-md = { path = "sets/line-md" }
 supernsh-icons-logos = { path = "sets/logos" }
 supernsh-icons-lucide = { path = "sets/lucide" }
