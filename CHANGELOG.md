@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.7.2] - 2026-12-31
+
+- Require NSH 0.12.0.
+- The gallery shares with `nsh-share` 0.6.1.
+
 ## [0.7.1] - 2026-12-30
 
 - Require NSH 0.12.0.
