@@ -16,13 +16,13 @@ exclude = ["examples"]
 resolver = "3"
 
 [workspace.package]
-version = "0.7.1"
+version = "0.7.2"
 edition = "2024"
 repository = "https://github.com/SuperNSH/icons"
 authors = ["hmziqrs"]
 
 [workspace.dependencies]
-supernsh-icons = { path = ".", version = "0.7.1" }
+supernsh-icons = { path = ".", version = "0.7.2" }
 nsh-core = "0.12.0"
 
 [lib]
